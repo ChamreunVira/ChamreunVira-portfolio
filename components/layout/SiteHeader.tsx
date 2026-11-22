@@ -26,7 +26,6 @@ export function SiteHeader() {
 
     if (sectionElements.length === 0) return;
 
-    // Set up IntersectionObserver to detect which section is currently centered/visible
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -37,7 +36,6 @@ export function SiteHeader() {
       },
       {
         root: null,
-        // Trigger active state when section passes through top ~40% of viewport
         rootMargin: '-20% 0px -60% 0px',
         threshold: 0,
       },
