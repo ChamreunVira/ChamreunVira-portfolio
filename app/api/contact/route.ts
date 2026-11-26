@@ -63,7 +63,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Invalid request body.' }, { status: 400 });
   }
 
-  // Silently accept honeypot submissions from bots.
   if (typeof payload.website === 'string' && payload.website.trim().length > 0) {
     return NextResponse.json({ ok: true });
   }
