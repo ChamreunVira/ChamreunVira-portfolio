@@ -424,9 +424,6 @@ export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
 }
 
-/* ----------------------------- The Journey ----------------------------- */
-
-/** Newest first. Edit the periods to match your real dates. */
 export const experienceItems: ExperienceItem[] = [
   {
     id: 'personal-projects',
@@ -482,3 +479,7 @@ export const experienceItems: ExperienceItem[] = [
     ],
   },
 ];
+
+// I want to make journey details on click like royal university card like from my second year to current year is 3th year include class ending of the year photo with gift to teacher, activity final project, certificate
+
+// -
