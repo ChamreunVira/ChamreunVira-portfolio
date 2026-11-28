@@ -5,6 +5,7 @@ import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { ProfessionalSection } from "@/components/sections/ProfessionalSection";
 import { StackSection } from "@/components/sections/StackSection";
 import { SketchDivider } from "@/components/ui/SketchDivider";
+import { ScrollToTopButton } from "@/components/ui/ScrollToTopButton";
 
 export default function HomePage() {
   return (
@@ -30,6 +31,7 @@ export default function HomePage() {
         <SketchDivider />
       </div>
       <ContactSection />
+      <ScrollToTopButton />
     </>
   );
 }
