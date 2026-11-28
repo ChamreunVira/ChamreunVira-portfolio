@@ -179,7 +179,7 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="page-container py-16">
+    <section id="contact" aria-labelledby="contact-title" className="page-container py-24">
       <SectionHeading id="contact-title" title="Say hi" note={`// ${profile.location} · UTC+7`} />
 
       <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">

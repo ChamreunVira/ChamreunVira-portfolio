@@ -1,20 +1,15 @@
 'use client';
 
 import { useState } from 'react';
+import { Award, BriefcaseBusiness, ChevronDown, ChevronRight, GraduationCap, type LucideIcon } from 'lucide-react';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { experienceItems, type ExperienceCategory } from '@/data/portfolioData';
 import { cn } from '@/lib/cn';
 
-const badgeClassByCategory: Record<ExperienceCategory, string> = {
-  EDUCATION: 'border-ink bg-paper text-ink',
-  CAREER: 'border-ink bg-ink text-paper',
-  AWARD: 'border-pen bg-pen text-paper',
-};
-
-const nodeClassByCategory: Record<ExperienceCategory, string> = {
-  EDUCATION: 'bg-paper',
-  CAREER: 'bg-ink',
-  AWARD: 'bg-pen',
+const iconByCategory: Record<ExperienceCategory, LucideIcon> = {
+  EDUCATION: GraduationCap,
+  CAREER: BriefcaseBusiness,
+  AWARD: Award,
 };
 
 export function JourneySection() {
@@ -27,33 +22,29 @@ export function JourneySection() {
   }
 
   return (
-    <section id="journey" aria-labelledby="journey-title" className="page-container py-16">
+    <section id="journey" aria-labelledby="journey-title" className="page-container py-24">
       <SectionHeading id="journey-title" title="The Journey" note="// school, work and everything in between" />
 
       <ol className="relative ml-2 space-y-8 border-l-2 border-ink pl-8 sm:ml-3 sm:pl-10">
         {experienceItems.map((item) => {
           const isExpanded = expandedIds.includes(item.id);
           const drawerId = `journey-drawer-${item.id}`;
+          const CategoryIcon = iconByCategory[item.category];
 
           return (
-            <li key={item.id} className="relative">
+            <li key={item.id} className="group relative">
               <span
-                aria-hidden="true"
-                className={cn(
-                  'absolute -left-[2.55rem] top-6 h-4 w-4 rounded-full border-2 border-ink sm:-left-[3.05rem]',
-                  nodeClassByCategory[item.category],
-                )}
-              />
-              <article className="border border-ink bg-card p-5 shadow-crisp-sm sm:p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="font-mono text-mono-tag text-ink-soft">{item.period}</p>
-                  <span
-                    className={cn('border px-2 py-0.5 font-mono text-mono-tag', badgeClassByCategory[item.category])}
-                  >
-                    {item.category}
-                  </span>
-                </div>
-                <h3 className="mt-3 font-sans text-subtitle text-ink">{item.title}</h3>
+                role="img"
+                aria-label={`${item.category.toLowerCase()} timeline entry`}
+                className="absolute -left-[3rem] top-4 flex h-7 w-7 items-center justify-center border border-ink bg-paper text-ink shadow-crisp-sm transition-all duration-200 group-hover:-translate-y-0.5 group-hover:text-pen sm:-left-[3.5rem]"
+              >
+                <CategoryIcon className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <article className="border border-ink bg-card p-5 shadow-crisp-sm transition-all duration-200 group-hover:-translate-y-0.5 group-hover:shadow-crisp sm:p-6">
+                <p className="font-mono text-mono-tag text-ink-soft">{item.period}</p>
+                <h3 className="mt-3 font-sans text-subtitle text-ink transition-colors group-hover:text-pen">
+                  {item.title}
+                </h3>
                 <p className="font-sans text-body-sm text-ink-soft">{item.organization}</p>
                 <p className="mt-3 max-w-160 font-sans text-body-sm text-ink">{item.summary}</p>
 
@@ -82,9 +73,12 @@ export function JourneySection() {
                   aria-expanded={isExpanded}
                   aria-controls={drawerId}
                   onClick={() => handleToggleItem(item.id)}
-                  className="cursor-pointer mt-4 font-mono text-mono-tag text-ink underline underline-offset-4"
+                  className="mt-4 cursor-pointer font-mono text-mono-tag text-ink underline underline-offset-4 transition-colors hover:text-pen"
                 >
-                  {isExpanded ? 'View less ↑' : 'View more →'}
+                  <div className="flex gap-2">
+                    {isExpanded ? 'View less' : 'View more'}
+                    {isExpanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+                  </div>
                 </button>
               </article>
             </li>

@@ -1,5 +1,11 @@
 # AI Context
 
+## Homepage professional section
+
+`app/page.tsx` places `ProfessionalSection` directly after the hero and before projects. Keep its brief summary grounded in the local CV at `public/images/Chamreun_Vira_Backend_Developer_Intern_CV.pdf`; the section component lives in `components/sections/ProfessionalSection.tsx`.
+
+Homepage sections use `py-24` for consistent vertical spacing. The interactive career and education timeline lives in `components/sections/JourneySection.tsx`.
+
 ## Project gallery lightbox
 
 The project details route at `app/projects/[slug]/page.tsx` renders the reusable `ImageLightbox` component from `components/ui/ImageLightbox.tsx` for each project's screenshot gallery.

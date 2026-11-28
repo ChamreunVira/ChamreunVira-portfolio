@@ -2,6 +2,7 @@ import { ContactSection } from "@/components/sections/ContactSection";
 import { Hero } from "@/components/sections/Hero";
 import { JourneySection } from "@/components/sections/JourneySection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { ProfessionalSection } from "@/components/sections/ProfessionalSection";
 import { StackSection } from "@/components/sections/StackSection";
 import { SketchDivider } from "@/components/ui/SketchDivider";
 
@@ -9,6 +10,10 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <div className="page-container">
+        <SketchDivider />
+      </div>
+      <ProfessionalSection />
       <div className="page-container">
         <SketchDivider />
       </div>

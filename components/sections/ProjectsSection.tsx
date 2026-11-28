@@ -16,7 +16,7 @@ export function ProjectsSection() {
   );
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="page-container py-16">
+    <section id="projects" aria-labelledby="projects-title" className="page-container py-24">
       <SectionHeading id="projects-title" title="Projects" note="// stuff i actually built" />
 
       {/* Filter Tabs */}
@@ -45,8 +45,7 @@ export function ProjectsSection() {
         <span className="font-hand text-hand-note text-red-500/90 -rotate-1">// Let see my work ✦</span>
       </div>
 
-      {/* 2-Column Grid Layout matching reference card style */}
-      <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
         {visibleProjects.map((project) => (
           <ProjectCard key={project.slug} project={project} />
         ))}

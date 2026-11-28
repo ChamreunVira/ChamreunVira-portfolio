@@ -4,7 +4,7 @@ import { techCategories, techSkills } from "@/data/portfolioData";
 
 export function StackSection() {
   return (
-    <section id="stack" aria-labelledby="stack-title" className="page-container py-16">
+    <section id="stack" aria-labelledby="stack-title" className="page-container py-24">
       <SectionHeading id="stack-title" title="Stack" note="hover a chip, it colors in ✦" />
 
       <div className="grid gap-8 sm:grid-cols-2">
