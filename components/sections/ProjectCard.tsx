@@ -1,10 +1,11 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, ChevronRight } from 'lucide-react';
-import { getTechSkills, type Project } from '@/data/portfolioData';
+import { ChevronRight, CodeXml, Globe } from 'lucide-react';
+import { getTechSkills } from '@/data/portfolioData';
 import { Tape } from '@/components/ui/Tape';
 import { useRouter } from 'next/navigation';
+import { Project } from '@/types';
 
 interface ProjectCardProps {
   project: Project;
@@ -68,19 +69,36 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </span>
         </Link>
 
-        {project.liveUrl ? (
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-mono-tag text-ink-soft underline underline-offset-4 hover:text-ink"
-          >
-            live preview
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-        ) : (
-          <span className="font-mono text-[11px] text-ink-soft/60">private release</span>
-        )}
+        <div className="inline-flex gap-2">
+          {project.githubUrl ? (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex group items-center gap-1 font-mono text-mono-tag text-ink-soft underline underline-offset-4 hover:text-ink"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
+                alt="github-svg"
+                className="w-4 h-4 object-contain"
+              />
+            </a>
+          ) : (
+            <span className="font-mono text-[11px] text-ink-soft/60">private release</span>
+          )}
+          {project.liveUrl ? (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex group items-center gap-1 font-mono text-mono-tag text-ink-soft underline underline-offset-4 hover:text-ink"
+            >
+              <Globe size={16} className="group-hover:scale-105" />
+            </a>
+          ) : (
+            <span className="font-mono text-[11px] text-ink-soft/60">private release</span>
+          )}
+        </div>
       </div>
     </article>
   );

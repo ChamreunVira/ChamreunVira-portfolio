@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import type { GalleryImage } from '@/data/portfolioData';
+import { GalleryImage } from '@/types';
 
 interface ImageLightboxProps {
   images: GalleryImage[];

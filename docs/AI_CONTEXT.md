@@ -2,7 +2,7 @@
 
 ## Homepage professional section
 
-`app/page.tsx` places `ProfessionalSection` directly after the hero and before projects. Keep its brief summary grounded in the local CV at `public/images/Chamreun_Vira_Backend_Developer_Intern_CV.pdf`; the section component lives in `components/sections/ProfessionalSection.tsx`.
+`app/page.tsx` places `ProfessionalSection` directly after the hero and before projects. Keep its brief summary grounded in the local CV at `public/images/ChamreunVira_Full_Stack_Developer_Intern.pdf`; the section component lives in `components/sections/ProfessionalSection.tsx`.
 
 Homepage sections use `py-24` for consistent vertical spacing. The interactive career and education timeline lives in `components/sections/JourneySection.tsx`.
 

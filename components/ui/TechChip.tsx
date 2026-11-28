@@ -1,5 +1,5 @@
+import { TechSkill } from '@/types';
 import type { CSSProperties } from 'react';
-import type { TechSkill } from '@/data/portfolioData';
 
 interface TechChipProps {
   tech: TechSkill;

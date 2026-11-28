@@ -1,5 +1,5 @@
+import { WireframeVariant } from '@/types';
 import type { ReactNode } from 'react';
-import type { WireframeVariant } from '@/data/portfolioData';
 
 interface WireframeProps {
   variant: WireframeVariant;

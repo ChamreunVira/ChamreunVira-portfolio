@@ -1,57 +1,4 @@
-export type WireframeVariant = 'journal' | 'storefront' | 'checkout' | 'dashboard' | 'feed' | 'mobile';
-export type ExperienceCategory = 'EDUCATION' | 'CAREER' | 'AWARD';
-export type TechCategory = 'Backend' | 'Frontend' | 'Data' | 'Hardware' | 'Tools';
-
-export interface TechSkill {
-  id: string;
-  name: string;
-  category: TechCategory;
-  icon: string;
-  /** Color the chip fills with on hover. */
-  brandColor: string;
-}
-
-export interface GalleryImage {
-  src: string;
-  caption: string;
-}
-
-export interface Project {
-  slug: string;
-  /** 1-based position used in the "[ PROJECT 01 / 04 ]" tag. */
-  index: number;
-  title: string;
-  /** Optional real project preview shown in the project list. */
-  thumbnail: string;
-  tagline: string;
-  /** Leave undefined until the project is deployed; the Live button is hidden without it. */
-  liveUrl?: string;
-  summary: string;
-  /** Paragraphs for the "// The idea" column. */
-  idea: string[];
-  keyFlows: string[];
-  techStackIds: string[];
-  accentColor: string;
-  heroVariant: WireframeVariant;
-  gallery: GalleryImage[];
-}
-
-export interface ExperienceItem {
-  id: string;
-  category: ExperienceCategory;
-  period: string;
-  title: string;
-  organization: string;
-  summary: string;
-  details: string[];
-}
-
-export interface ProjectFilter {
-  id: string;
-  label: string;
-}
-
-/* ----------------------------- Profile ----------------------------- */
+import { ExperienceItem, Project, ProjectFilter, TechCategory, TechSkill } from '@/types';
 
 export const profile = {
   name: 'Chamreun Vira',
@@ -77,8 +24,6 @@ export const profile = {
     { label: 'hardware', value: 'ESP32, Raspberry Pi' },
   ],
 } as const;
-
-/* ----------------------------- Tech stack ----------------------------- */
 
 export const techSkills: TechSkill[] = [
   // Backend
@@ -233,14 +178,13 @@ export function getTechSkills(techIds: string[]): TechSkill[] {
     .filter((skill): skill is TechSkill => skill !== undefined);
 }
 
-/* ----------------------------- Projects ----------------------------- */
-
 export const projects: Project[] = [
   {
     slug: 'vpos',
     index: 1,
     title: 'vPOS',
     thumbnail: '/projects/project-thumbnail/vPOS_thumbnail.png',
+    githubUrl: 'https://github.com/ChamreunVira/vPOS-system',
     tagline: 'A point-of-sale system for managing sales, inventory, and daily business operations.',
     summary:
       'A Laravel-based POS system featuring product management, sales processing, inventory tracking, customer management, and expense monitoring.',
@@ -271,6 +215,7 @@ export const projects: Project[] = [
     thumbnail: '/projects/project-thumbnail/eSt4re_thumbnail.png',
     tagline: 'A full-stack e-commerce platform with inventory and QR payment integration.',
     liveUrl: 'https://est4re.vercel.app',
+    githubUrl: 'https://github.com/ChamreunVira/mini-ecommerce-web',
     summary:
       'A Laravel and Next.js e-commerce platform with product management, inventory tracking, order processing, and digital payments.',
     idea: [
@@ -297,6 +242,7 @@ export const projects: Project[] = [
     slug: 'vst4re',
     index: 3,
     title: 'vSt4re',
+    githubUrl: 'https://github.com/ChamreunVira/ecommerce-web',
     thumbnail: '/projects/project-thumbnail/vSt4re_thumbnail.png',
     tagline: 'An e-commerce platform featuring Bakong KHQR payments.',
     liveUrl: 'https://vst4re.vercel.app',
@@ -358,6 +304,7 @@ export const projects: Project[] = [
     thumbnail: '/projects/project-thumbnail/KhmerSocial_thumbnail.png',
     tagline: 'A social networking platform for sharing posts and connecting with friends.',
     liveUrl: 'http://khmer-social.vercel.app',
+    githubUrl: 'https://github.com/ChamreunVira/khmer-social-api',
     summary:
       'A Spring Boot and React social network featuring user profiles, posts, interactions, and friend relationship management.',
     idea: [
@@ -386,6 +333,7 @@ export const projects: Project[] = [
     title: 'bacii',
     thumbnail: '/projects/project-thumbnail/BACII_thumbnail.jpeg',
     tagline: 'A BAC II calculator designed to help Cambodian students calculate exam results.',
+    githubUrl: 'https://github.com/ChamreunVira/bacii-grade-calculate',
     liveUrl: 'https://bacii.online',
     summary:
       'A responsive calculator that simplifies BAC II score calculations using examination grading criteria and saves calculation history for students. The platform has demonstrated strong organic reach, achieving 2.5K clicks from Google Search in 28 days on August 13, 2026, and is currently tracking toward 3K clicks with 110 clicks[cite: 1].',
@@ -432,7 +380,7 @@ export const experienceItems: ExperienceItem[] = [
     title: 'Full-Stack & Backend Developer',
     organization: 'Independent Projects',
     summary:
-      'Building and deploying full-stack applications to strengthen backend engineering skills and explore career opportunities.',
+      'Building and deploJava, Spring Boot, Node.jsying full-stack applications to strengthen backend engineering skills and explore career opportunities.',
     details: [
       'vSt4re: E-commerce platform with a Spring Boot backend, Next.js storefront, and Bakong KHQR payment integration.',
       'Camnoi Journal: Bilingual academic publishing platform supporting research submissions, peer review, and publication workflows.',

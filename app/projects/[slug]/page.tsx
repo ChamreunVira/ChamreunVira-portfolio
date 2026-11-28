@@ -9,6 +9,7 @@ import { Tape } from '@/components/ui/Tape';
 import { TechChip } from '@/components/ui/TechChip';
 import { getProjectBySlug, getTechSkills, projects } from '@/data/portfolioData';
 import { formatProjectTag } from '@/lib/format';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -42,8 +43,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <article className="page-container pb-20 pt-8">
-      <Link href="/#projects" className="font-hand text-3xl text-ink underline-offset-4 hover:underline">
-        ← back to projects
+      <Link
+        href="/#projects"
+        className="flex items-center font-hand text-3xl text-ink underline-offset-4 hover:underline"
+      >
+        <ChevronLeft size={24} /> back to projects
       </Link>
 
       <header className="mt-8 flex flex-wrap items-end justify-between gap-6">
@@ -132,9 +136,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <nav aria-label="Next project" className="mt-16 border-t border-ink pt-6">
         <Link
           href={`/projects/${nextProject.slug}`}
-          className="font-hand text-3xl text-ink underline-offset-4 hover:underline"
+          className="flex items-center font-hand text-3xl text-ink underline-offset-4 hover:underline"
         >
-          next up: {nextProject.title} →
+          next up: {nextProject.title} <ChevronRight />
         </Link>
       </nav>
     </article>
