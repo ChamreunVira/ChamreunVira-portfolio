@@ -106,7 +106,6 @@ html {
   );
 }
 
-/* Tech chip: grey until hovered, then it colors in with its brand color */
 .tech-chip {
   --brand: var(--ink);
   display: inline-flex;
@@ -157,4 +156,29 @@ html {
   .scroll-cue-wheel {
     animation: none !important;
   }
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  10%,
+  30%,
+  50%,
+  70% {
+    transform: rotate(14deg);
+  }
+  20%,
+  40%,
+  60% {
+    transform: rotate(-8deg);
+  }
+  80% {
+    transform: rotate(-4deg);
+  }
+}
+
+.animate-wave {
+  animation: wave 2s ease-in-out infinite;
 }

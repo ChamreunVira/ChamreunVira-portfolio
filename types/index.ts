@@ -1,3 +1,5 @@
+import { ComponentType, SVGProps } from "react";
+
 export type WireframeVariant = 'journal' | 'storefront' | 'checkout' | 'dashboard' | 'feed' | 'mobile';
 export type ExperienceCategory = 'EDUCATION' | 'CAREER' | 'AWARD';
 export type TechCategory = 'Backend' | 'Frontend' | 'Data' | 'Hardware' | 'Tools';
@@ -45,4 +47,38 @@ export interface ExperienceItem {
 export interface ProjectFilter {
   id: string;
   label: string;
+}
+
+export type BlogTag = 'dev' | 'backend' | 'frontend' | 'career' | 'tools' | 'thoughts' | 'tutorial';
+
+export interface BlogPost {
+  slug: string;
+  index: number;
+  title: string;
+  cover: string;
+  coverAlt: string;
+  date: string; // ISO date string e.g. "2026-10-15"
+  readingTime: number; // minutes
+  tags: BlogTag[];
+  excerpt: string;
+  body: BlogSection[];
+}
+
+export interface BlogSection {
+  type: 'paragraph' | 'heading' | 'list' | 'code' | 'quote';
+  content: string;
+  items?: string[]; // for type === 'list'
+  language?: string; // for type === 'code'
+}
+
+type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
+
+export interface ContactChannel {
+  id: string;
+  label: string;
+  value: string;
+  href: string;
+  external?: boolean;
+  copyValue?: string;
+  icon: IconComponent;
 }

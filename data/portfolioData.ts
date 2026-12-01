@@ -26,7 +26,6 @@ export const profile = {
 } as const;
 
 export const techSkills: TechSkill[] = [
-  // Backend
   {
     id: 'java',
     name: 'Java',
@@ -427,7 +426,3 @@ export const experienceItems: ExperienceItem[] = [
     ],
   },
 ];
-
-// I want to make journey details on click like royal university card like from my second year to current year is 3th year include class ending of the year photo with gift to teacher, activity final project, certificate
-
-// -

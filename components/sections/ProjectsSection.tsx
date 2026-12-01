@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { ProjectCard } from '@/components/sections/ProjectCard';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { ScrollReveal, StaggerReveal, StaggerItem } from '@/components/ui/ScrollReveal';
 import { projectFilters, projects } from '@/data/portfolioData';
 import { cn } from '@/lib/cn';
 
@@ -17,39 +18,37 @@ export function ProjectsSection() {
 
   return (
     <section id="projects" aria-labelledby="projects-title" className="page-container py-24">
-      <SectionHeading id="projects-title" title="Projects" note="// stuff i actually built" />
+      <ScrollReveal>
+        <SectionHeading id="projects-title" title="Projects" note="// stuff i actually built" />
+      </ScrollReveal>
 
       {/* Filter Tabs */}
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-dashed border-ink/20 pb-4">
-        <div role="group" aria-label="Filter projects by technology" className="flex flex-wrap gap-2">
-          {projectFilters.map((filter) => {
-            const isActive = activeFilterId === filter.id;
-            return (
-              <button
-                key={filter.id}
-                type="button"
-                aria-pressed={isActive}
-                onClick={() => setActiveFilterId(filter.id)}
-                className={cn(
-                  'border px-3.5 py-1.5 font-mono text-mono-tag transition-all',
-                  isActive
-                    ? 'border-ink bg-ink text-paper shadow-crisp-sm -translate-y-0.5'
-                    : 'border-ink/40 bg-paper text-ink-soft hover:border-ink hover:bg-card hover:text-ink',
-                )}
-              >
+      <ScrollReveal delay={0.1}>
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-dashed border-ink/20 pb-4">
+          <select
+            id="project-filter"
+            value={activeFilterId}
+            onChange={(e) => setActiveFilterId(e.target.value)}
+            className="border border-ink bg-paper px-4 py-1.5 font-mono text-mono-tag text-ink outline-none transition-colors hover:bg-card focus:ring-2 focus:ring-ink/20"
+          >
+            {projectFilters.map((filter) => (
+              <option key={filter.id} value={filter.id}>
                 {filter.label}
-              </button>
-            );
-          })}
-        </div>
-        <span className="font-hand text-hand-note text-red-500/90 -rotate-1">// Let see my work ✦</span>
-      </div>
+              </option>
+            ))}
+          </select>
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+          <span className="font-hand text-hand-note text-red-500/90 -rotate-1">// Let's see my work ✦</span>
+        </div>
+      </ScrollReveal>
+
+      <StaggerReveal className="grid grid-cols-2 gap-8 md:grid-cols-3" staggerDelay={0.07}>
         {visibleProjects.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+          <StaggerItem key={project.slug}>
+            <ProjectCard project={project} />
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerReveal>
     </section>
   );
 }

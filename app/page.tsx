@@ -4,6 +4,7 @@ import { JourneySection } from "@/components/sections/JourneySection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { ProfessionalSection } from "@/components/sections/ProfessionalSection";
 import { StackSection } from "@/components/sections/StackSection";
+import { BlogSection } from "@/components/sections/BlogSection";
 import { SketchDivider } from "@/components/ui/SketchDivider";
 import { ScrollToTopButton } from "@/components/ui/ScrollToTopButton";
 
@@ -27,6 +28,10 @@ export default function HomePage() {
         <SketchDivider />
       </div>
       <StackSection />
+      <div className="page-container">
+        <SketchDivider />
+      </div>
+      <BlogSection />
       <div className="page-container">
         <SketchDivider />
       </div>
