@@ -77,64 +77,118 @@ export const blogPosts: BlogPost[] = [
     slug: 'bakong-khqr-integration-lessons',
     index: 2,
     title: 'Lessons from Integrating Bakong KHQR Payments',
-    cover: '/projects/vstore_khqr_checkout.png',
+    cover: '/blog-thumbnail/khqr.png',
     coverAlt: 'KHQR QR code checkout screen on mobile',
     date: '2026-09-02',
     readingTime: 7,
     tags: ['backend', 'tutorial'],
     excerpt:
-      "Real-world lessons from wiring up Cambodia's national QR payment standard — including HMAC webhooks, idempotency, and the edge cases nobody documents.",
+      "Real-world lessons from wiring up Cambodia's national QR payment standard in Laravel — including MD5 transaction polling, frontend check loops, and handling QR expiration.",
     body: [
       {
         type: 'paragraph',
         content:
-          "Bakong KHQR is Cambodia's national interoperable QR payment scheme. When I integrated it into vSt4re, the official SDK handled QR generation cleanly — but the payment confirmation webhook was a different story.",
+          "Bakong KHQR is Cambodia's national interoperable QR payment scheme. When I integrated it into vSt4re using Laravel, generating the KHQR payload and MD5 hash via the official PHP SDK was straightforward—the real work was building a reliable polling flow between the frontend and Bakong's verification API.",
       },
       {
         type: 'heading',
-        content: 'Webhook reliability: idempotency first',
+        content: 'Generating the KHQR with strict expiration',
       },
       {
         type: 'paragraph',
         content:
-          'Payment gateways can fire the same webhook multiple times. Without idempotency, a customer could receive two orders for a single scan. My solution was a unique payment reference stored in the database with a unique constraint — any duplicate webhook call would throw a constraint violation that I caught and returned HTTP 200 to silence retries.',
+          'Each checkout session generates an individual KHQR payload tied to the order number and exact USD amount. Setting a 5-minute expiration timestamp in milliseconds ensures stale QR codes cannot be paid long after inventory or session state has changed, while storing the returned MD5 hash lets us track the transaction later.',
       },
       {
         type: 'code',
-        language: 'java',
-        content: `// Idempotency guard in the webhook handler
-@Transactional
-public void handlePayment(PaymentWebhookDto dto) {
-    if (paymentRepository.existsByReference(dto.getReference())) {
-        return; // already processed — silent 200
+        language: 'php',
+        content: `public static function generate($amount, $order_number)
+{
+    $individualInfo = new IndividualInfo(
+        bakongAccountID: env('BAKONG_ACCOUNT_ID'),
+        merchantName: env('BAKONG_MERCHANT_NAME'),
+        merchantCity: 'Phnom Penh',
+        storeLabel: 'vSt4re KH',
+        mobileNumber: env('BAKONG_MOBILE_NUMBER'),
+        billNumber: $order_number,
+        purposeOfTransaction: 'Purchase product.',
+        currency: KHQRData::CURRENCY_USD,
+        amount: $amount,
+        expirationTimestamp: (string) ((int) floor(microtime(true) * 1000) + 5 * 60 * 1000)
+    );
+
+    $response = BakongKHQR::generateIndividual($individualInfo);
+    if ($response->status['code'] == 0) {
+        return $response->data; // includes qr string and md5 hash
     }
-    orderService.confirmOrder(dto);
-    paymentRepository.save(Payment.from(dto));
+
+    throw new \\Exception("Failed to generate QR code.");
 }`,
       },
       {
         type: 'heading',
-        content: 'HMAC signature verification',
+        content: 'Polling via MD5 instead of webhooks',
       },
       {
         type: 'paragraph',
         content:
-          'Every incoming webhook must be verified against an HMAC-SHA512 signature using a shared secret. Skipping this step means anyone could POST fake payment confirmations to your endpoint. I created a small utility that reconstructs the expected signature and does a constant-time comparison to avoid timing attacks.',
+          'Rather than exposing a public webhook endpoint, the frontend polls our Laravel verification endpoint every few seconds while the QR modal is open. On each poll, the backend checks local state first—returning early if the order is already marked paid or cancelled—before querying Bakong’s check_transaction_by_md5 endpoint with a strict 5-second timeout.',
+      },
+      {
+        type: 'code',
+        language: 'php',
+        content: `public function check(string $transactionID)
+{
+    $payment = Payment::with('order')->where('transaction_id', $transactionID)->first();
+    if (!$payment) {
+        throw new ResourceNotFoundException("Payment transaction not found.");
+    }
+
+    if ($payment->order->status === OrderStatus::cancelled->value) {
+        throw new \\Exception("Order cancelled, cannot complete payment.");
+    }
+
+    // Idempotency guard: skip external API call if already confirmed
+    if ($payment->status === 'paid') {
+        return ApiResponse::success([
+            'id' => $payment->id,
+            'transaction_id' => $payment->transaction_id,
+            'status' => $payment->status,
+        ]);
+    }
+
+    $response = Http::timeout(5)
+        ->withToken(env('BAKONG_TOKEN'))
+        ->post('https://api-bakong.nbc.gov.kh/v1/check_transaction_by_md5', [
+            'md5' => $payment->md5,
+        ]);
+
+    if ($response->successful() && $response->json('responseCode') === 0) {
+        $payment->update(['status' => 'paid']);
+        $payment->order()->update(['status' => OrderStatus::confirmed->value]);
+    }
+
+    return ApiResponse::success([
+        'id' => $payment->id,
+        'transaction_id' => $payment->transaction_id,
+        'status' => $payment->status,
+    ]);
+}`,
       },
       {
         type: 'list',
-        content: 'Checklist before going live with any QR payment integration:',
+        content: 'Checklist before going live with Bakong KHQR polling:',
         items: [
-          'Verify HMAC signature on every webhook call',
-          'Implement idempotency using the payment reference',
-          'Store raw webhook payload for debugging and disputes',
-          'Test with both successful and failed payment scenarios',
-          'Handle network timeouts between your server and the payment gateway',
+          'Short-circuit early if payment status is already paid to avoid redundant NBC API calls',
+          'Set an HTTP timeout (e.g., 5 seconds) so slow upstream responses do not pile up PHP workers',
+          'Stop frontend polling immediately once status returns paid, cancelled, or expired',
+          'Enforce a 5-minute expirationTimestamp on the QR payload and match it on the frontend timer',
+          'Wrap payment and order status updates in a database transaction to prevent partial state updates',
         ],
       },
       {
         type: 'quote',
-        content: 'Money bugs are the worst bugs. Write the idempotency layer before you write the business logic.',
+        content: 'When the frontend polls every few seconds, your local database check is your best rate limiter.',
       },
     ],
   },
@@ -142,52 +196,61 @@ public void handlePayment(PaymentWebhookDto dto) {
     slug: 'building-bacii-getting-google-search-traffic',
     index: 3,
     title: 'How bacii.online Got 2.5K Google Clicks in 28 Days',
-    cover: '/projects/bacii_01.png',
+    cover: '/blog-thumbnail/bacii.png',
     coverAlt: 'bacii.online score calculator interface',
     date: '2026-08-20',
     readingTime: 4,
     tags: ['career', 'thoughts'],
     excerpt:
-      'I built a BAC II exam calculator for Cambodian students mostly for fun. Then Google noticed. Here is what I did right — and what I would change.',
+      'Building Cambodia’s first public BAC II score calculator, setting up sitemap.xml, robots.txt, and head meta tags early, and turning a side project into 2.5K Google clicks in 28 days.',
     body: [
       {
         type: 'paragraph',
         content:
-          "bacii.online started as a weekend project. BAC II is Cambodia's national high school exit exam, and every student has to calculate their own weighted score from multiple subjects. The math is not hard but it is tedious — especially on exam result day when anxiety is high.",
+          "bacii.online started as a weekend project with a simple goal: help Cambodian students calculate their BAC II exam scores quickly without manual spreadsheets or guesswork. BAC II is Cambodia's national high school exit exam, and adding up weighted subjects on result day can be stressful—so building a clean, unique public score calculator for students felt immediately useful.",
       },
       {
         type: 'heading',
-        content: 'Start with a real problem',
+        content: 'Start with a real problem and a unique public tool',
       },
       {
         type: 'paragraph',
         content:
-          'The key to organic search traffic is solving a problem people are already searching for. "BAC II grade calculator" was an underserved query — a few Facebook posts, no clean tool. I made the calculator the entire first screen, with zero distractions.',
+          'Organic search grows fastest when you solve an existing search demand with a focused tool. Students were already searching for ways to compute their BAC II scores, yet there was no fast, dedicated public calculator built specifically around their workflow. Putting the score calculator front and center with zero clutter made it easy to use on mobile right away.',
+      },
+      {
+        type: 'heading',
+        content: 'Set up property verification, sitemap.xml, robots.txt, and meta tags first',
+      },
+      {
+        type: 'paragraph',
+        content:
+          'One of the biggest lessons from launching bacii.online is to treat search discoverability as part of the initial setup rather than an afterthought. Registering the site property, publishing a clean sitemap.xml and robots.txt, and configuring proper meta tags in the <head> (including title, description, and Open Graph tags) help search engines crawl, understand, and index your pages from day one.',
       },
       {
         type: 'list',
-        content: 'What drove the traffic:',
+        content: 'What helped bacii.online reach 2.5K Google clicks in 28 days:',
         items: [
-          'Fast page load — React with minimal dependencies, deployed on Vercel',
-          'Mobile-first layout — most Cambodian students browse on Android phones',
-          'Khmer language support in labels and error messages',
-          'Local Storage history so students could revisit results without an account',
-          'Semantic HTML that Google could index and render as a rich result',
+          'Applying site property verification early alongside a sitemap.xml and robots.txt',
+          'Adding clear meta tags in the <head> and Open Graph tags for better search snippets and sharing',
+          'Building a unique, student-focused public score calculator with fast load times',
+          'Designing mobile-first for students checking scores on smartphones',
+          'Saving calculation history locally so students can revisit scores effortlessly',
         ],
       },
       {
         type: 'heading',
-        content: 'What I would do differently',
+        content: 'What I would do differently next time',
       },
       {
         type: 'paragraph',
         content:
-          'I would add Open Graph tags and a proper sitemap on day one. I added them three weeks after launch and saw a noticeable uptick within days. I would also set up analytics earlier — I was flying blind for the first two weeks.',
+          'If I started over, I would put sitemap.xml, robots.txt, property verification, <head> meta tags, and analytics in place before sharing the link widely. Shipping those foundations early removes guesswork and lets search engines start indexing your pages while real users test your tool.',
       },
       {
         type: 'quote',
         content:
-          'Your first real users are the best product managers you will ever have. Watch what they search for, not what they tell you they want.',
+          'Great SEO starts with a genuinely helpful tool—and gets traction much faster when your sitemap, robots.txt, and meta tags are ready on day one.',
       },
     ],
   },
