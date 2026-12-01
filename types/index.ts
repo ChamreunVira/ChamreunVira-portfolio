@@ -2,7 +2,7 @@ import { ComponentType, SVGProps } from 'react';
 
 export type WireframeVariant = 'journal' | 'storefront' | 'checkout' | 'dashboard' | 'feed' | 'mobile';
 export type ExperienceCategory = 'EDUCATION' | 'CAREER' | 'AWARD';
-export type TechCategory = 'Backend' | 'Frontend' | 'Data' | 'Hardware' | 'Tools';
+export type TechCategory = 'Backend' | 'Frontend' | 'Data' | 'Cloud & DevOps' | 'Tools' | 'Hardware';
 
 export interface TechSkill {
   id: string;

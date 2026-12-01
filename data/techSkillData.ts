@@ -97,7 +97,37 @@ export const techSkills: TechSkill[] = [
     brandColor: '#764abc',
   },
 
-  // Tools & DevOps
+  // Cloud & DevOps
+  {
+    id: 'docker',
+    name: 'Docker',
+    category: 'Cloud & DevOps',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg',
+    brandColor: '#2496ed',
+  },
+  {
+    id: 'aws-ec2',
+    name: 'AWS EC2',
+    category: 'Cloud & DevOps',
+    icon: '/icons/aws-ec2.svg',
+    brandColor: '#ff9900',
+  },
+  {
+    id: 'aws-s3',
+    name: 'AWS S3',
+    category: 'Cloud & DevOps',
+    icon: '/icons/aws-s3.svg',
+    brandColor: '#569a31',
+  },
+  {
+    id: 'ci-cd',
+    name: 'CI/CD',
+    category: 'Cloud & DevOps',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/githubactions/githubactions-original.svg',
+    brandColor: '#2088ff',
+  },
+
+  // Tools
   {
     id: 'git',
     name: 'Git',
@@ -111,13 +141,6 @@ export const techSkills: TechSkill[] = [
     category: 'Tools',
     icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg',
     brandColor: '#181717',
-  },
-  {
-    id: 'docker',
-    name: 'Docker',
-    category: 'Tools',
-    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg',
-    brandColor: '#2496ed',
   },
   {
     id: 'postman',
@@ -150,4 +173,11 @@ export function getTechSkills(techIds: string[]): TechSkill[] {
     .filter((skill): skill is TechSkill => skill !== undefined);
 }
 
-export const techCategories: TechCategory[] = ['Backend', 'Data', 'Frontend', 'Hardware'];
+export const techCategories: TechCategory[] = [
+  'Backend',
+  'Frontend',
+  'Data',
+  'Cloud & DevOps',
+  'Tools',
+  'Hardware',
+];
