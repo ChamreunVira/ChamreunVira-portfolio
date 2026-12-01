@@ -205,7 +205,7 @@ export function SiteHeader() {
 
         {/* Desktop navigation */}
         <nav aria-label="Primary" className="hidden md:block">
-          <ul className="flex items-center gap-6 font-mono text-sm">
+          <ul className="flex items-center gap-4 font-mono text-sm">
             {NAVIGATION_LINKS.map((link) => (
               <li key={link.id}>
                 <DesktopNavLink link={link} isActive={activeSectionId === link.id} />
