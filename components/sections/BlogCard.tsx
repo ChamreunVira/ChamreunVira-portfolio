@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { ChevronRight, Clock } from 'lucide-react';
 import { Tape } from '@/components/ui/Tape';
 import { BlogPost } from '@/types';
-import { formatBlogDate } from '@/data/portfolioData';
 
 interface BlogCardProps {
   post: BlogPost;
