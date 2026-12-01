@@ -4,8 +4,7 @@ import { useMemo, useState } from 'react';
 import { ProjectCard } from '@/components/sections/ProjectCard';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ScrollReveal, StaggerReveal, StaggerItem } from '@/components/ui/ScrollReveal';
-import { projectFilters, projects } from '@/data/portfolioData';
-import { cn } from '@/lib/cn';
+import { projectFilters, projects } from '@/data/projectData';
 
 export function ProjectsSection() {
   const [activeFilterId, setActiveFilterId] = useState<string>('all');
@@ -42,7 +41,7 @@ export function ProjectsSection() {
         </div>
       </ScrollReveal>
 
-      <StaggerReveal className="grid grid-cols-2 gap-8 md:grid-cols-3" staggerDelay={0.07}>
+      <StaggerReveal className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-8 md:grid-cols-3" staggerDelay={0.07}>
         {visibleProjects.map((project) => (
           <StaggerItem key={project.slug}>
             <ProjectCard project={project} />

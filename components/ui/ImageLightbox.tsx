@@ -87,7 +87,7 @@ export function ImageLightbox({ images, projectTitle }: ImageLightboxProps) {
       <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {images.map((image, index) => (
           <li key={image.caption}>
-            <figure className="border border-ink bg-card p-2 shadow-crisp-sm">
+            <figure className="bg-card p-2">
               <button
                 type="button"
                 aria-label={`Open ${projectTitle}: ${image.caption}`}

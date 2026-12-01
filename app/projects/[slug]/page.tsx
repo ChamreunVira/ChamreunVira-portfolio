@@ -7,9 +7,10 @@ import { ImageLightbox } from '@/components/ui/ImageLightbox';
 import { SketchDivider } from '@/components/ui/SketchDivider';
 import { Tape } from '@/components/ui/Tape';
 import { TechChip } from '@/components/ui/TechChip';
-import { getProjectBySlug, getTechSkills, projects } from '@/data/portfolioData';
 import { formatProjectTag } from '@/lib/format';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { getProjectBySlug, projects } from '@/data/projectData';
+import { getTechSkills } from '@/data/techSkillData';
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -61,7 +62,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 border border-ink bg-ink px-6 py-3 font-mono text-mono-tag text-paper shadow-crisp-sm transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 border border-ink bg-ink px-6 py-3 font-mono text-mono-tag text-paper transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
           >
             Live →
           </a>
@@ -106,7 +107,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </section>
 
         <aside aria-labelledby="built-with-title" className="self-start">
-          <div className="border border-ink bg-card p-6 shadow-crisp-sm">
+          <div className="border border-ink bg-card p-6">
             <h2 id="built-with-title" className="font-hand text-hand-heading text-ink">
               Built with
             </h2>

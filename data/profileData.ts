@@ -1,0 +1,24 @@
+export const profile = {
+  name: 'Chamreun Vira',
+  role: 'Software Engineering',
+  location: 'Phnom Penh, Cambodia',
+  phone: '+855 97 3056 747',
+  telegramHandle: 'ChamreunVira',
+  email: 'virachamreun@gmail.com',
+  githubUrl: 'https://github.com/ChamreunVira',
+  githubHandle: 'ChamreunVira',
+  intro: 'I turn coffee, curiosity, and questionable ideas into things that actually work.',
+  photo: {
+    src: '/images/ChamreunVira_Profile.png',
+    width: 1448,
+    height: 1086,
+    alt: 'Two friends taking a selfie on a sunny open-air corridor, with a table of lunch in the foreground and Phnom Penh buildings behind them',
+    caption: 'lunch break, no bugs',
+  },
+  desk: [
+    { label: 'backend', value: 'Java, Spring Boot, Node.js' },
+    { label: 'data', value: 'PostgreSQL, MongoDB' },
+    { label: 'frontend', value: 'React, Next.js, Vue, Angular' },
+    { label: 'hardware', value: 'ESP32, Raspberry Pi' },
+  ],
+} as const;

@@ -1,4 +1,4 @@
-import { profile } from '@/data/portfolioData';
+import { profile } from "@/data/profileData";
 
 export function SiteFooter() {
   return (

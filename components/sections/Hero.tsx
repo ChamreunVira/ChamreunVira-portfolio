@@ -1,8 +1,8 @@
 import { ArrowDown, Rocket } from 'lucide-react';
 import { Annotation } from '@/components/ui/Annotation';
 import { Tape } from '@/components/ui/Tape';
-import { profile } from '@/data/portfolioData';
 import Image from 'next/image';
+import { profile } from '@/data/profileData';
 
 export function Hero() {
   return (

@@ -1,4 +1,4 @@
-import { ComponentType, SVGProps } from "react";
+import { ComponentType, SVGProps } from 'react';
 
 export type WireframeVariant = 'journal' | 'storefront' | 'checkout' | 'dashboard' | 'feed' | 'mobile';
 export type ExperienceCategory = 'EDUCATION' | 'CAREER' | 'AWARD';

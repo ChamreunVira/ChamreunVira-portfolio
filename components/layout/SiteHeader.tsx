@@ -5,8 +5,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 
-import { profile } from '@/data/portfolioData';
 import HeaderProfile from '@/public/images/header_logo.png';
+import { profile } from '@/data/profileData';
 
 interface NavigationLink {
   id: string;

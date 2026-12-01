@@ -1,5 +1,5 @@
+import { projects } from '@/data/projectData';
 import type { MetadataRoute } from 'next';
-import { projects } from '@/data/portfolioData';
 
 const BASE_URL = 'https://chamreunvira.me';
 

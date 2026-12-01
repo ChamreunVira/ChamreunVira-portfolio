@@ -6,13 +6,13 @@ import { Annotation } from '@/components/ui/Annotation';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ScrollReveal, StaggerReveal, StaggerItem } from '@/components/ui/ScrollReveal';
 import { Tape } from '@/components/ui/Tape';
-import { profile } from '@/data/portfolioData';
 import { cn } from '@/lib/cn';
 import { EmailIcon } from '../icons/EmailIcon';
 import { TelegramIcon } from '../icons/TelegramIcon';
 import { GitHubIcon } from '../icons/GitHubIcon';
 import { PhoneIcon } from '../icons/PhoneIcon';
 import { ContactChannel } from '@/types';
+import { profile } from '@/data/profileData';
 
 const contactChannels: ContactChannel[] = [
   {

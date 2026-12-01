@@ -3,8 +3,8 @@ import Link from 'next/link';
 import { ChevronRight, Globe } from 'lucide-react';
 
 import { Tape } from '@/components/ui/Tape';
-import { getTechSkills } from '@/data/portfolioData';
 import { Project } from '@/types';
+import { getTechSkills } from '@/data/techSkillData';
 
 interface ProjectCardProps {
   project: Project;
@@ -38,10 +38,14 @@ export function ProjectCard({ project }: ProjectCardProps) {
             {project.tagline || project.summary}
           </p>
 
-          <ul aria-label={`${project.title} technology stack`} className="mt-3 flex flex-wrap items-center gap-2">
+          <ul aria-label={`${project.title} technology stack`} className="mt-3 flex items-center -space-x-0.5">
             {techStack.map((tech) => (
-              <li key={tech.id} title={tech.name}>
-                <img src={tech.icon} alt={tech.name} loading="lazy" className="h-5 w-5 object-contain" />
+              <li
+                key={tech.id}
+                title={tech.name}
+                className="relative flex h-4.5 w-4.5 items-center justify-center rounded-full bg-white/50 p-0.5 ring-2 ring-white transition-transform hover:z-10 hover:-translate-y-0.5"
+              >
+                <img src={tech.icon} alt={tech.name} loading="lazy" className="h-full w-full object-contain" />
               </li>
             ))}
           </ul>

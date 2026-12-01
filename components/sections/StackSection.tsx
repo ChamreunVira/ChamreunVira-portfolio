@@ -1,7 +1,7 @@
 import { ScrollReveal, StaggerReveal, StaggerItem } from '@/components/ui/ScrollReveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { TechChip } from '@/components/ui/TechChip';
-import { techCategories, techSkills } from '@/data/portfolioData';
+import { techCategories, techSkills } from '@/data/techSkillData';
 
 export function StackSection() {
   return (

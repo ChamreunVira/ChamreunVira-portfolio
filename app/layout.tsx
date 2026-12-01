@@ -3,7 +3,7 @@ import { Caveat, Inter, JetBrains_Mono } from 'next/font/google';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import './globals.css';
-import { profile } from '@/data/portfolioData';
+import { profile } from '@/data/profileData';
 
 const caveat = Caveat({ subsets: ['latin'], variable: '--font-caveat', display: 'swap' });
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
@@ -14,7 +14,7 @@ const siteUrl = 'https://chamreunvira.me';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
-  title: 'Chamreun Vira | Software Developer Portfolio',
+  title: 'Chamreun Vira - Software Developer Portfolio',
   applicationName: 'Chamreun Vira Portfolio',
   authors: [{ name: profile.name, url: siteUrl }],
   creator: profile.name,

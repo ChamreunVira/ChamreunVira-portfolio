@@ -2,9 +2,9 @@
 
 import { useState } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
-import { experienceItems } from '@/data/portfolioData';
 import { cn } from '@/lib/cn';
 import { ScrollReveal, StaggerReveal, StaggerItem } from '@/components/ui/ScrollReveal';
+import { experienceItems } from '@/data/experienceData';
 
 export function JourneySection() {
   const [expandedIds, setExpandedIds] = useState<string[]>([]);
