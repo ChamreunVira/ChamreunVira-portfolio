@@ -39,6 +39,7 @@ export interface ExperienceItem {
   category: ExperienceCategory;
   period: string;
   title: string;
+  refUrl?: string;
   organization: string;
   summary: string;
   details: string[];

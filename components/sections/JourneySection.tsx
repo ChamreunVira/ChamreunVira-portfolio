@@ -5,6 +5,7 @@ import { ChevronDown, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { ScrollReveal, StaggerReveal, StaggerItem } from '@/components/ui/ScrollReveal';
 import { experienceItems } from '@/data/experienceData';
+import { a } from 'framer-motion/client';
 
 export function JourneySection() {
   const [expandedIds, setExpandedIds] = useState<string[]>([]);
@@ -43,10 +44,19 @@ export function JourneySection() {
                 />
                 <article>
                   <p className="font-hand text-hand-note leading-tight text-pen">{item.period}</p>
-                  <h3 className="mt-0.5 font-hand text-2xl font-bold leading-tight text-ink sm:text-[1.7rem]">
-                    {item.title}
-                    <span className="font-semibold">, {item.organization}</span>
-                  </h3>
+                  {item.refUrl ? (
+                    <a href={item.refUrl} target="_blank" className="cursor-pointer group">
+                      <h3 className="mt-0.5 font-hand text-2xl font-bold leading-tight text-ink sm:text-[1.7rem] group-hover:text-pen">
+                        {item.title}
+                        <span className="font-semibold">, {item.organization}</span>
+                      </h3>
+                    </a>
+                  ) : (
+                    <h3 className="mt-0.5 font-hand text-2xl font-bold leading-tight text-ink sm:text-[1.7rem]">
+                      {item.title}
+                      <span className="font-semibold">, {item.organization}</span>
+                    </h3>
+                  )}
                   <ul className="mt-1.5 list-disc space-y-1 pl-5 font-sans text-body-sm text-ink-soft marker:text-ink-soft">
                     <li>{item.summary}</li>
                   </ul>

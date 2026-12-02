@@ -34,6 +34,7 @@ export const experienceItems: ExperienceItem[] = [
     category: 'EDUCATION',
     period: 'Jan 2024 — Present',
     title: 'Bachelor of Computer Science',
+    refUrl: 'https://rupp.edu.kh',
     organization: 'Royal University of Phnom Penh (RUPP)',
     summary: 'Studying computer science fundamentals and applying them to practical software development projects.',
     details: [
@@ -47,6 +48,7 @@ export const experienceItems: ExperienceItem[] = [
     category: 'EDUCATION',
     period: '2024 — 2025',
     title: 'Professional Front-End Development',
+    refUrl: 'https://instinct.edu.kh',
     organization: 'Instinct Institute',
     summary: 'Completed a short course focused on modern front-end development.',
     details: [

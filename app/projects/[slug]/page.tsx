@@ -71,8 +71,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
       <figure className="relative mb-16 mt-12 shadow">
         <Image
-          src={project.thumbnail}
-          alt={`${project.title} featured screen`}
+          src={project.gallery[0].src}
+          alt={`${project.gallery[0].caption} featured screen`}
           width={1920}
           height={1080}
           className="h-auto max-h-136 w-full object-cover"
