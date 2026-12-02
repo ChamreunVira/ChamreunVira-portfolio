@@ -27,7 +27,7 @@ export function BlogCard({ post }: BlogCardProps) {
       <div>
         <div className="relative">
           <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-1" />
-          <div className="relative aspect-video overflow-hidden border border-ink/40 bg-paper shadow-sm">
+          <div className="relative aspect-video overflow-hidden bg-paper shadow-sm">
             <Image
               src={post.cover}
               alt={post.coverAlt}
