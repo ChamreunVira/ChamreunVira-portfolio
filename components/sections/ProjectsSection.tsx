@@ -5,6 +5,7 @@ import { ProjectCard } from '@/components/sections/ProjectCard';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ScrollReveal, StaggerReveal, StaggerItem } from '@/components/ui/ScrollReveal';
 import { projectFilters, projects } from '@/data/projectData';
+import { h1 } from 'framer-motion/client';
 
 export function ProjectsSection() {
   const [activeFilterId, setActiveFilterId] = useState<string>('all');
@@ -31,7 +32,8 @@ export function ProjectsSection() {
             className="border border-ink bg-paper px-4 py-1.5 font-mono text-mono-tag text-ink outline-none transition-colors hover:bg-card focus:ring-2 focus:ring-ink/20"
           >
             {projectFilters.map((filter) => (
-              <option key={filter.id} value={filter.id}>
+              <option className="flex items-center" key={filter.id} value={filter.id}>
+                {filter.icon && <img src={filter.icon} alt="" className="h-4 w-4 object-contain rounded-full" />}
                 {filter.label}
               </option>
             ))}

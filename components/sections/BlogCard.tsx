@@ -22,7 +22,7 @@ const tagStyles: Record<string, string> = {
 
 export function BlogCard({ post }: BlogCardProps) {
   return (
-    <article className="group relative shadow flex flex-col justify-between overflow-hidden bg-card transition-all duration-200 hover:-translate-y-1">
+    <article className="group relative shadow flex flex-col justify-between bg-card transition-all duration-200 hover:-translate-y-1">
       {/* Cover image */}
       <div>
         <div className="relative">

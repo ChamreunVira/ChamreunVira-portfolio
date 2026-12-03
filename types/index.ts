@@ -48,6 +48,7 @@ export interface ExperienceItem {
 export interface ProjectFilter {
   id: string;
   label: string;
+  icon?: string
 }
 
 export type BlogTag = 'dev' | 'backend' | 'frontend' | 'career' | 'tools' | 'thoughts' | 'tutorial';

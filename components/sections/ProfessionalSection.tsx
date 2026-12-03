@@ -1,6 +1,7 @@
 import { DeveloperIllustration } from '@/components/ui/DeveloperIllustration';
 import { ScrollReveal, StaggerReveal, StaggerItem } from '@/components/ui/ScrollReveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { Tape } from '../ui/Tape';
 
 const experienceHighlights = [
   { label: 'FULL STACK', detail: 'Next.js and React interfaces with Laravel, Spring Boot, and Express APIs' },
@@ -55,11 +56,8 @@ export function ProfessionalSection() {
         </div>
 
         <ScrollReveal delay={0.2}>
-          <figure className="relative border border-ink bg-paper p-4 shadow-[6px_6px_0_0] shadow-ink/15 sm:p-6">
-            <span
-              aria-hidden="true"
-              className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-2 bg-amber-200/70"
-            />
+          <figure className="relatives bg-paper p-4 shadow-[6px_6px_0_0] shadow-ink/15 sm:p-6">
+            <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-1" />
             <DeveloperIllustration />
             <figcaption className="mt-3 border-t border-dashed border-ink/25 pt-3 font-mono text-mono-tag text-ink-soft">
               FIG. 01 — <span className="text-pen">typing</span> ideas into reality

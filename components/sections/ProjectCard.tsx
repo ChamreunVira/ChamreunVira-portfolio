@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ChevronRight, Globe } from 'lucide-react';
+import { ChevronRight, Divide, Globe } from 'lucide-react';
 
 import { Tape } from '@/components/ui/Tape';
 import { Project } from '@/types';
@@ -17,8 +17,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
   return (
     <article className="group relative flex h-full flex-col justify-between shadow bg-card transition-all duration-200 hover:-translate-y-1">
-      <Tape className="-top-3 left-1/2 z-10 -translate-x-1/2 rotate-1" />
-
+      <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-1" />
       <Link href={projectHref} aria-label={`View ${project.title} details`} className="block">
         <div className="relative aspect-video overflow-hidden bg-paper">
           <Image
@@ -78,15 +77,18 @@ export function ProjectCard({ project }: ProjectCardProps) {
                 </a>
               )}
               {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${project.title} live site`}
-                  className="text-ink-soft transition-transform hover:scale-110 hover:text-ink"
-                >
-                  <Globe size={16} />
-                </a>
+                <div className="relative">
+                  <div className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 bg-emerald-500 rounded-full"></div>
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.title} live site`}
+                    className="text-ink-soft transition-transform hover:scale-110 hover:text-ink"
+                  >
+                    <Globe size={16} />
+                  </a>
+                </div>
               )}
             </div>
           ) : (

@@ -183,11 +183,27 @@ export const projects: Project[] = [
 
 export const projectFilters: ProjectFilter[] = [
   { id: 'all', label: 'All' },
-  { id: 'laravel', label: 'Laravel' },
-  { id: 'express', label: 'Express.js' },
-  { id: 'spring-boot', label: 'Spring Boot' },
-  { id: 'next-js', label: 'Next.js' },
-  { id: 'react', label: 'React' },
+  {
+    id: 'laravel',
+    label: 'Laravel',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg',
+  },
+  {
+    id: 'express',
+    label: 'Express.js',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
+  },
+  {
+    id: 'spring-boot',
+    label: 'Spring Boot',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg',
+  },
+  {
+    id: 'next-js',
+    label: 'Next.js',
+    icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg',
+  },
+  { id: 'react', label: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
 ];
 
 export function getProjectBySlug(slug: string): Project | undefined {
