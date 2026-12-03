@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { useDismissible } from '@/hooks/useDismissible';
 import { GalleryImage } from '@/types';
 
 interface ImageLightboxProps {
@@ -21,32 +22,37 @@ export function ImageLightbox({ images, projectTitle }: ImageLightboxProps) {
   const isOpen = activeIndex !== null;
   const activeImage = activeIndex === null ? null : images[activeIndex];
 
+  const showPrevious = () => {
+    setActiveIndex((currentIndex) =>
+      currentIndex === null ? null : (currentIndex - 1 + images.length) % images.length,
+    );
+  };
+
+  const showNext = () => {
+    setActiveIndex((currentIndex) => (currentIndex === null ? null : (currentIndex + 1) % images.length));
+  };
+
+  useDismissible({
+    enabled: isOpen,
+    onDismiss: closeLightbox,
+    keyMap: {
+      ArrowLeft: showPrevious,
+      ArrowRight: showNext,
+    },
+  });
+
   useEffect(() => {
     if (!isOpen) {
       return;
     }
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        closeLightbox();
-      } else if (event.key === 'ArrowLeft') {
-        setActiveIndex((currentIndex) =>
-          currentIndex === null ? null : (currentIndex - 1 + images.length) % images.length,
-        );
-      } else if (event.key === 'ArrowRight') {
-        setActiveIndex((currentIndex) => (currentIndex === null ? null : (currentIndex + 1) % images.length));
-      }
-    };
-
     document.body.style.overflow = 'hidden';
-    document.addEventListener('keydown', handleKeyDown);
     closeButtonRef.current?.focus();
 
     return () => {
       document.body.style.overflow = '';
-      document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [images.length, isOpen]);
+  }, [isOpen]);
 
   useEffect(() => {
     return () => {
@@ -71,16 +77,6 @@ export function ImageLightbox({ images, projectTitle }: ImageLightboxProps) {
       setIsClosing(false);
     }, TRANSITION_DURATION);
   }
-
-  const showPrevious = () => {
-    setActiveIndex((currentIndex) =>
-      currentIndex === null ? null : (currentIndex - 1 + images.length) % images.length,
-    );
-  };
-
-  const showNext = () => {
-    setActiveIndex((currentIndex) => (currentIndex === null ? null : (currentIndex + 1) % images.length));
-  };
 
   return (
     <>

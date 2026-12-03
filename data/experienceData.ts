@@ -8,7 +8,7 @@ export const experienceItems: ExperienceItem[] = [
     title: 'Full-Stack & Backend Developer',
     organization: 'Independent Projects',
     summary:
-      'Building and deploJava, Spring Boot, Node.jsying full-stack applications to strengthen backend engineering skills and explore career opportunities.',
+      'Building and deploying full-stack applications to strengthen backend engineering skills and explore career opportunities.',
     details: [
       'vSt4re: E-commerce platform with a Spring Boot backend, Next.js storefront, and Bakong KHQR payment integration.',
       'Camnoi Journal: Bilingual academic publishing platform supporting research submissions, peer review, and publication workflows.',

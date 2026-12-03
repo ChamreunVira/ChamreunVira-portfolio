@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 
+import { useDismissible } from '@/hooks/useDismissible';
 import HeaderProfile from '@/public/images/header_logo.png';
 import { profile } from '@/data/profileData';
 
@@ -153,33 +154,36 @@ function MobileNavLink({ link, isActive, onNavigate }: NavLinkProps) {
 
 export function SiteHeader() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
+  const headerRef = useRef<HTMLElement>(null);
   const activeSectionId = useActiveSection(SECTION_IDS);
   const { isScrolled, progressBarRef } = useScrollProgress();
 
   const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
+  useDismissible({
+    enabled: isMobileMenuOpen,
+    ref: headerRef,
+    onDismiss: closeMobileMenu,
+  });
+
   useEffect(() => {
     if (!isMobileMenuOpen) return;
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsMobileMenuOpen(false);
-    };
     const desktopQuery = window.matchMedia(DESKTOP_MEDIA_QUERY);
     const handleViewportChange = (event: MediaQueryListEvent) => {
       if (event.matches) setIsMobileMenuOpen(false);
     };
 
-    window.addEventListener('keydown', handleKeyDown);
     desktopQuery.addEventListener('change', handleViewportChange);
 
     return () => {
-      window.removeEventListener('keydown', handleKeyDown);
       desktopQuery.removeEventListener('change', handleViewportChange);
     };
   }, [isMobileMenuOpen]);
 
   return (
     <header
+      ref={headerRef}
       className={`sticky top-0 z-40 border-b-2 border-dashed bg-paper/90 backdrop-blur-md transition-[border-color,box-shadow] duration-300 ${
         isScrolled ? 'border-ink/30 shadow-[0_6px_0_-4px] shadow-ink/10' : 'border-ink/15'
       }`}
