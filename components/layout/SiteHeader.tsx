@@ -9,6 +9,7 @@ import { useDismissible } from '@/hooks/useDismissible';
 import HeaderProfile from '@/public/images/header_logo.png';
 import { profile } from '@/data/profileData';
 import { useActiveSection } from '@/hooks/useActiveSection';
+import { useScrollProgress } from '@/hooks/useScrollProgess';
 
 interface NavigationLink {
   id: string;
@@ -27,36 +28,6 @@ const NAVIGATION_LINKS: readonly NavigationLink[] = [
 const SECTION_IDS = NAVIGATION_LINKS.map((link) => link.id);
 const SCROLLED_THRESHOLD_PX = 8;
 const DESKTOP_MEDIA_QUERY = '(min-width: 768px)';
-
-
-
-function useScrollProgress() {
-  const [isScrolled, setIsScrolled] = useState<boolean>(false);
-  const progressBarRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
-
-      if (progressBarRef.current) {
-        progressBarRef.current.style.transform = `scaleX(${Math.min(Math.max(progress, 0), 1)})`;
-      }
-      setIsScrolled(window.scrollY > SCROLLED_THRESHOLD_PX);
-    };
-
-    handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', handleScroll);
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', handleScroll);
-    };
-  }, []);
-
-  return { isScrolled, progressBarRef };
-}
 
 interface NavLinkProps {
   link: NavigationLink;
