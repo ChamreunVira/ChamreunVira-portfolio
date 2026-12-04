@@ -57,7 +57,7 @@ export function ProfessionalSection() {
         </div>
 
         <ScrollReveal delay={0.2}>
-          <figure className="relatives bg-paper p-4 shadow-[6px_6px_0_0] shadow-ink/15 sm:p-6">
+          <figure className="relative bg-paper p-4 shadow-[6px_6px_0_0] shadow-ink/15 sm:p-6">
             <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-1" />
             <DeveloperIllustration />
             <figcaption className="mt-3 border-t border-dashed border-ink/25 pt-3 font-mono text-mono-tag text-ink-soft">
