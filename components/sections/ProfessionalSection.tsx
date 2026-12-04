@@ -20,14 +20,15 @@ export function ProfessionalSection() {
         <div>
           <ScrollReveal delay={0.1}>
             <p className="max-w-140 font-sans text-body text-ink-soft">
-              I'm a Computer Science student at RUPP with full-stack experience using Next.js, PHP, Java, and Node.js.
-              As a Teaching Assistant on the Academic Journal Platform, I've worked on authentication, dashboard
-              interfaces, and AWS deployment.
+              I'm a third-year Computer Science student at the Royal University of Phnom Penh (RUPP) and a full-stack
+              developer passionate about building practical software solutions.
             </p>
+
             <p className="mt-4 max-w-140 font-sans text-body text-ink-soft">
-              My projects include eSt4re and vSt4re ecommerce platforms, plus Khmer Social. I build REST APIs and
-              features for checkout, orders, and social interactions, with secure access and database integration.
+              I enjoy solving real-world problems, designing reliable systems, and creating user-friendly applications.
+              I'm continuously learning, improving my engineering skills, and turning ideas into working products.
             </p>
+
             <a
               href="/images/ChamreunVira_Software_Developer_Intern.pdf"
               target="_blank"
