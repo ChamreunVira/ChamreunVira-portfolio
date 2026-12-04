@@ -3,6 +3,7 @@ import { Annotation } from '@/components/ui/Annotation';
 import { Tape } from '@/components/ui/Tape';
 import Image from 'next/image';
 import { profile } from '@/data/profileData';
+import RocketIcon from '../icons/RocketIcon';
 
 export function Hero() {
   return (
@@ -26,15 +27,15 @@ export function Hero() {
             className="inline-flex items-center gap-2 border border-ink bg-ink px-5 py-2.5 font-mono text-mono-tag text-paper transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
           >
             See projects
-            <ArrowDown className="h-4 w-4 animate-bounce" aria-hidden="true" />
+            <ArrowDown className="size-5 animate-bounce" aria-hidden="true" />
           </a>
           <a
             href="/images/ChamreunVira_Software_Developer_Intern.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex gorup items-center bg-linear-to-br from-indigo-500 to-purple-500 text-white gap-2 border px-5 py-2.5 font-mono text-mono-tag transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 border bg-linear-to-br from-purple-600 to-indigo-500 px-5 py-2.5 font-mono text-mono-tag text-paper transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
           >
-            <Rocket size={16} />
+            <RocketIcon className="rotate-30 size-5 fill-white" />
             Hire Me
           </a>
         </div>
