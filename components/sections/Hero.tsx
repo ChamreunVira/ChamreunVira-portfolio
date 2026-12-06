@@ -27,7 +27,7 @@ export function Hero() {
             href="#projects"
             className="inline-flex items-center gap-2 border border-ink bg-ink px-5 py-2.5 font-mono text-mono-tag text-paper transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
           >
-            See projects
+            Projects
             <ArrowDown className="size-5 animate-bounce" aria-hidden="true" />
           </a>
           <a

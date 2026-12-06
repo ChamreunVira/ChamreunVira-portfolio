@@ -22,8 +22,12 @@
   --grid-line: rgba(177, 190, 214, 0.09);
 }
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
-  --color-open-to-work: #44712e; /* LinkedIn's frame green */
+  --color-open-to-work: #44712e;
 }
 
 /* Graph-paper canvas */
@@ -33,6 +37,18 @@
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: var(--grid-size) var(--grid-size);
+}
+
+/* @utility text-body {
+  @apply text-[18px];
+}
+
+@utility text-mono-tag {
+  @apply text-[14px];
+}
+
+@utility text-body-sm {
+  @apply text-[16px];
 }
 
 @keyframes scroll-cue-up {
@@ -46,7 +62,7 @@
     transform: translateY(-2px);
     opacity: 1;
   }
-}
+} */
 
 @keyframes scroll-cue-wheel {
   0%,
