@@ -1,9 +1,10 @@
-import { ArrowDown, Rocket } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 import { Annotation } from '@/components/ui/Annotation';
 import { Tape } from '@/components/ui/Tape';
-import Image from 'next/image';
 import { profile } from '@/data/profileData';
 import RocketIcon from '../icons/RocketIcon';
+import Image from 'next/image';
+import { OpenToWorkRibbon } from '../OpenToWorkBanner';
 
 export function Hero() {
   return (
@@ -39,6 +40,8 @@ export function Hero() {
             Hire Me
           </a>
         </div>
+
+        {/* social contacts */}
         <nav aria-label="Social contacts" className="mt-12 flex items-center gap-3">
           <a
             href={`https://t.me/${profile.telegramHandle}`}
@@ -90,15 +93,19 @@ export function Hero() {
       <div className="space-y-10">
         <figure className="relative mx-auto max-w-md rotate-1">
           <Tape className="-top-3 left-1/2 z-10 -translate-x-1/2 -rotate-2" />
-          <Image
-            src={profile.photo.src}
-            alt={profile.photo.alt}
-            width={profile.photo.width}
-            height={profile.photo.height}
-            priority
-            sizes="(min-width: 768px) 28rem, 90vw"
-            className="block h-auto w-full shadow-[6px_6px_0_0] shadow-ink/15"
-          />
+          <div className="relative overflow-hidden shadow-[6px_6px_0_0] shadow-ink/15">
+            <Image
+              src={profile.photo.src}
+              alt={profile.photo.alt}
+              width={profile.photo.width}
+              height={profile.photo.height}
+              priority
+              sizes="(min-width: 768px) 28rem, 90vw"
+              className="block h-auto w-full"
+            />
+            {profile.isOpenToWork && <OpenToWorkRibbon />}
+            {profile.isOpenToWork && <span className="sr-only">Open to work</span>}
+          </div>
           <figcaption className="mt-3 font-hand text-hand-note text-pen">{profile.photo.caption}</figcaption>
         </figure>
       </div>

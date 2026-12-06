@@ -64,7 +64,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         root.style.removeProperty('--theme-x');
         root.style.removeProperty('--theme-y');
       };
-      viewTransitionDocument.startViewTransition(applyTheme).finished.then(clearTransitionOrigin, clearTransitionOrigin);
+      viewTransitionDocument
+        .startViewTransition(applyTheme)
+        .finished.then(clearTransitionOrigin, clearTransitionOrigin);
     } else {
       applyTheme();
     }
@@ -79,4 +81,3 @@ export function useTheme() {
   if (!context) throw new Error('useTheme must be used inside ThemeProvider');
   return context;
 }
-

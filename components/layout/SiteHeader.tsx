@@ -19,15 +19,14 @@ interface NavigationLink {
 }
 
 const NAVIGATION_LINKS: readonly NavigationLink[] = [
-  { id: 'projects', label: 'projects', index: '01' },
-  { id: 'journey', label: 'journey', index: '02' },
-  { id: 'stack', label: 'stack', index: '03' },
-  { id: 'blog', label: 'blog', index: '04' },
-  { id: 'contact', label: 'contact', index: '05' },
+  { id: 'projects', label: 'Projects', index: '01' },
+  { id: 'journey', label: 'Journey', index: '02' },
+  // { id: 'stack', label: 'Stack', index: '03' },
+  { id: 'blog', label: 'Blog', index: '04' },
+  { id: 'contact', label: 'Contact', index: '05' },
 ];
 
 const SECTION_IDS = NAVIGATION_LINKS.map((link) => link.id);
-const SCROLLED_THRESHOLD_PX = 8;
 const DESKTOP_MEDIA_QUERY = '(min-width: 768px)';
 
 interface NavLinkProps {
@@ -41,7 +40,7 @@ function DesktopNavLink({ link, isActive }: NavLinkProps) {
     <Link
       href={`/#${link.id}`}
       aria-current={isActive ? 'location' : undefined}
-      className={`group relative flex items-center gap-1.5 px-1 py-1 transition-colors ${
+      className={`group relative font-medium flex items-center gap-1.5 px-1 py-1 transition-colors ${
         isActive ? 'font-semibold text-ink' : 'text-ink-soft hover:text-ink'
       }`}
     >
@@ -53,13 +52,13 @@ function DesktopNavLink({ link, isActive }: NavLinkProps) {
         }`}
       />
 
-      <span
+      {/* <span
         className={`text-xs transition-transform ${
           isActive ? '-translate-y-0.5 font-bold text-red-500' : 'text-red-500/70 group-hover:-translate-y-0.5'
         }`}
       >
         {link.index}.
-      </span>
+      </span> */}
       <span>{link.label}</span>
 
       {/* Red-pen underline on hover */}
@@ -149,7 +148,7 @@ export function SiteHeader() {
 
         {/* Desktop navigation */}
         <nav aria-label="Primary" className="hidden md:block">
-          <ul className="flex items-center gap-4 font-mono text-sm">
+          <ul className="flex items-center gap-2.5 font-mono text-[15px]">
             {NAVIGATION_LINKS.map((link) => (
               <li key={link.id}>
                 <DesktopNavLink link={link} isActive={activeSectionId === link.id} />
@@ -158,6 +157,7 @@ export function SiteHeader() {
           </ul>
         </nav>
 
+        {/* action button  */}
         <div className="flex items-center gap-3">
           <ThemeToggle />
           {/* Call to action */}

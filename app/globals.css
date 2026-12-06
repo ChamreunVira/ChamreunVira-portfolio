@@ -22,6 +22,10 @@
   --grid-line: rgba(177, 190, 214, 0.09);
 }
 
+@theme {
+  --color-open-to-work: #44712e; /* LinkedIn's frame green */
+}
+
 /* Graph-paper canvas */
 @utility bg-grid-paper {
   background-color: rgb(var(--paper));
@@ -72,7 +76,9 @@ html {
 body {
   background-color: rgb(var(--paper));
   color: rgb(var(--ink));
-  transition: background-color 350ms ease, color 350ms ease;
+  transition:
+    background-color 350ms ease,
+    color 350ms ease;
 }
 
 ::view-transition-old(root),
@@ -90,8 +96,12 @@ body {
 }
 
 @keyframes theme-reveal {
-  from { clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 0)); }
-  to { clip-path: circle(150vmax at var(--theme-x, 50%) var(--theme-y, 0)); }
+  from {
+    clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 0));
+  }
+  to {
+    clip-path: circle(150vmax at var(--theme-x, 50%) var(--theme-y, 0));
+  }
 }
 
 ::view-transition-new(root) {

@@ -1,6 +1,7 @@
 export const profile = {
   name: 'Chamreun Vira',
   role: 'Software Engineering',
+  isOpenToWork: true,
   location: 'Phnom Penh, Cambodia',
   phone: '+855 97 3056 747',
   telegramHandle: 'ChamreunVira',

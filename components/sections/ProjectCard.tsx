@@ -42,7 +42,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
               <li
                 key={tech.id}
                 title={tech.name}
-                className="relative flex h-4.5 w-4.5 items-center justify-center rounded-full bg-white/50 p-0.5 ring-2 ring-white transition-transform hover:z-10 hover:-translate-y-0.5"
+                className="relative flex h-4.5 w-4.5 items-center justify-center rounded-full bg-white/50 p-0.5 ring-1 ring-white transition-transform hover:z-10 hover:-translate-y-0.5"
               >
                 <img src={tech.icon} alt={tech.name} loading="lazy" className="h-full w-full object-contain" />
               </li>
