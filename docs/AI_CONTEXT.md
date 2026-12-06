@@ -1,5 +1,9 @@
 # AI Context
 
+## Color themes
+
+The shared notebook palette is defined with CSS variables in `app/globals.css` and mapped to Tailwind color tokens in `tailwind.config.ts`. `ThemeProvider` stores the light, dark, or system preference in local storage; the root layout applies the saved appearance before the page paints. Keep the initial preference light and use the shared theme tokens for new UI colors. The header's `ThemeToggle` includes a circular view transition and respects reduced-motion settings.
+
 ## Homepage professional section
 
 `app/page.tsx` places `ProfessionalSection` directly after the hero and before projects. Keep its brief summary grounded in the local CV at `public/images/ChamreunVira_Full_Stack_Developer_Intern.pdf`; the section component lives in `components/sections/ProfessionalSection.tsx`.

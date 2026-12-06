@@ -33,7 +33,7 @@ export function Hero() {
             href="/images/ChamreunVira_Software_Developer_Intern.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 border bg-linear-to-br from-purple-600 to-indigo-500 px-5 py-2.5 font-mono text-mono-tag text-paper transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 text-white bg-linear-to-br from-purple-600 to-indigo-500 px-5 py-2.5 font-mono text-mono-tag transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
           >
             <RocketIcon className="rotate-30 size-5 fill-white" />
             Hire Me

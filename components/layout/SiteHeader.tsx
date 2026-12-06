@@ -10,6 +10,7 @@ import HeaderProfile from '@/public/images/header_logo.png';
 import { profile } from '@/data/profileData';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { useScrollProgress } from '@/hooks/useScrollProgess';
+import { ThemeToggle } from '@/components/theme/ThemeToggle';
 
 interface NavigationLink {
   id: string;
@@ -158,6 +159,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <ThemeToggle />
           {/* Call to action */}
           <Link
             href="/#contact"

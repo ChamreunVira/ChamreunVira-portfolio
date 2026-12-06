@@ -14,11 +14,11 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: '#f8f6f0',
-        card: '#f3efe6',
-        ink: '#1c1b19',
-        'ink-soft': '#4a4740',
-        pen: '#d62828',
+        paper: 'rgb(var(--paper) / <alpha-value>)',
+        card: 'rgb(var(--card) / <alpha-value>)',
+        ink: 'rgb(var(--ink) / <alpha-value>)',
+        'ink-soft': 'rgb(var(--ink-soft) / <alpha-value>)',
+        pen: 'rgb(var(--pen) / <alpha-value>)',
         tape: '#e6d9a8',
       },
       fontFamily: {
@@ -37,8 +37,8 @@ const config: Config = {
         'body-sm': ['0.9375rem', { lineHeight: '1.6', fontWeight: '400' }],
       },
       boxShadow: {
-        crisp: '5px 5px 0 0 #1c1b19',
-        'crisp-sm': '3px 3px 0 0 #1c1b19',
+        crisp: '5px 5px 0 0 rgb(var(--ink))',
+        'crisp-sm': '3px 3px 0 0 rgb(var(--ink))',
       },
     },
   },
