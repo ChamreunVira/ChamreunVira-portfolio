@@ -2,7 +2,7 @@ import { DeveloperIllustration } from '@/components/ui/DeveloperIllustration';
 import { ScrollReveal, StaggerReveal, StaggerItem } from '@/components/ui/ScrollReveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Tape } from '../ui/Tape';
-import { Folder, GraduationCap } from 'lucide-react';
+import { Code2, Folder, GraduationCap } from 'lucide-react';
 
 export function ProfessionalSection() {
   return (
@@ -11,11 +11,15 @@ export function ProfessionalSection() {
         <SectionHeading id="professional-title" title="Professional" note="// what i do" />
       </ScrollReveal>
 
-      <div className="grid gap-10 md:grid-cols-[1.1fr_0.9fr] md:items-center md:gap-12">
+      <div className="grid gap-10 md:grid-cols-[1.2fr_0.8fr] md:items-center md:gap-12">
         <div>
           <ScrollReveal delay={0.1}>
             <p className="max-w-140 font-sans text-body text-ink-soft">
-              I'm a third-year <b>Computer Science</b> student at the{' '}
+              I'm a third-year{' '}
+              <b className="hover:cursor-pointer hover:underline">
+                <Code2 className="inline-flex p-0.5 bg-paper border border-gray-200 rounded mr-1.5" /> Computer Science
+              </b>{' '}
+              student at the{' '}
               <b className="hover:cursor-pointer hover:underline">
                 <a href="https://rupp.edu.kh" target="_blank">
                   <span>

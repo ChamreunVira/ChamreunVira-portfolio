@@ -100,7 +100,7 @@ export function SiteHeader() {
             priority
             className={`${LOGO_CLASS_NAME} hidden dark:block`}
           />
-        </Link>
+        </Link> 
 
         {/* Desktop navigation */}
         <nav aria-label="Primary" className="hidden md:block">
