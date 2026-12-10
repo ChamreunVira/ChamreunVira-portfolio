@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: 'Chamreun Vira | Software Developer Portfolio',
+    title: 'Chamreun Vira - Software Developer Portfolio',
     description:
       'Discover my software development projects, backend engineering skills, and experience building web applications and REST APIs.',
     url: '/',
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     images: [
       {
-        url: '/assets/ChamreunVira_Profile.png',
+        url: '/images/ChamreunVira_Profile.png',
         alt: 'Chamreun Vira, backend developer in Phnom Penh',
       },
     ],
@@ -105,8 +105,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       addressLocality: 'Phnom Penh',
       addressCountry: 'KH',
     },
-    // sameAs: profile.socials.map((social) => social.href),
-    // knowsAbout: profile.technologies,
+    sameAs: [`https://t.me/${profile.telegramHandle}`, profile.githubUrl, profile.linkedInUrl],
+    knowsAbout: profile.desk,
   };
 
   const websiteSchema = {

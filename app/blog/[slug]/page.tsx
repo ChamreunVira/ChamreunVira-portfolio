@@ -4,10 +4,12 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ChevronLeft, ChevronRight, Clock, CalendarDays } from 'lucide-react';
 import { Annotation } from '@/components/ui/Annotation';
+import { CopyMenu } from '@/components/ui/CopyMenu';
 import { SketchDivider } from '@/components/ui/SketchDivider';
 import { Tape } from '@/components/ui/Tape';
 import { BlogSection } from '@/types';
 import { blogPosts, formatBlogDate, getBlogPostBySlug } from '@/data/blogData';
+import { getPostCopyOptions } from '@/lib/blogExport';
 
 interface BlogPageProps {
   params: Promise<{ slug: string }>;
@@ -110,6 +112,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
   if (!post) notFound();
 
   const nextPost = blogPosts[post.index % blogPosts.length];
+  const copyOptions = getPostCopyOptions(post, { formatDate: formatBlogDate });
 
   return (
     <article className="page-container pb-20 pt-8">
@@ -136,15 +139,18 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
         <p className="mt-3 max-w-2xl font-sans text-body text-ink-soft">{post.excerpt}</p>
 
         {/* Meta */}
-        <div className="mt-5 flex flex-wrap items-center gap-5 font-mono text-mono-tag text-ink-soft">
-          <span className="inline-flex items-center gap-1.5">
-            <CalendarDays size={13} />
-            {formatBlogDate(post.date)}
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Clock size={13} />
-            {post.readingTime} min read
-          </span>
+        <div className="mt-5 flex justify-between flex-wrap items-center gap-5 font-mono text-mono-tag text-ink-soft">
+          <div>
+            <span className="inline-flex items-center gap-1.5">
+              <CalendarDays size={13} />
+              {formatBlogDate(post.date)}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Clock size={13} />
+              {post.readingTime} min read
+            </span>
+          </div>
+          <CopyMenu options={copyOptions} />
         </div>
       </header>
 

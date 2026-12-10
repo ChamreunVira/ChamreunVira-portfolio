@@ -1,19 +1,20 @@
-import { DeveloperIllustration } from '@/components/ui/DeveloperIllustration';
-import { ScrollReveal, StaggerReveal, StaggerItem } from '@/components/ui/ScrollReveal';
+import { Motion } from '@/components/ui/Motion';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Tape } from '../ui/Tape';
 import { Code2, Folder, GraduationCap } from 'lucide-react';
+import Image from 'next/image';
+import illustration from '@/public/images/ViraPromptIllustration.svg';
 
 export function ProfessionalSection() {
   return (
     <section id="professional" aria-labelledby="professional-title" className="page-container py-24">
-      <ScrollReveal>
+      <Motion>
         <SectionHeading id="professional-title" title="Professional" note="// what i do" />
-      </ScrollReveal>
+      </Motion>
 
       <div className="grid gap-10 md:grid-cols-[1.2fr_0.8fr] md:items-center md:gap-12">
         <div>
-          <ScrollReveal delay={0.1}>
+          <Motion delay={0.1}>
             <p className="max-w-140 font-sans text-body text-ink-soft">
               I'm a third-year{' '}
               <b className="hover:cursor-pointer hover:underline">
@@ -47,18 +48,19 @@ export function ProfessionalSection() {
                 ↗
               </span> */}
             </a>
-          </ScrollReveal>
+          </Motion>
         </div>
 
-        <ScrollReveal delay={0.2}>
+        <Motion delay={0.2}>
           <figure className="relative bg-paper p-4 shadow-[6px_6px_0_0] shadow-ink/15 sm:p-6">
             <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-1" />
-            <DeveloperIllustration />
+            <Image src={illustration} alt="vira write prompt illustration svg" />
+            {/* <DeveloperIllustration /> */}
             <figcaption className="mt-3 border-t border-dashed border-ink/25 pt-3 font-mono text-mono-tag text-ink-soft">
               typing <span className="text-pen">ideas</span> into reality
             </figcaption>
           </figure>
-        </ScrollReveal>
+        </Motion>
       </div>
     </section>
   );

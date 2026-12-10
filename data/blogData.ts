@@ -9,7 +9,7 @@ export const blogPosts: BlogPost[] = [
     coverAlt: 'vSt4re project screenshot showing the KHQR checkout flow',
     date: '2026-10-15',
     readingTime: 5,
-    tags: ['backend', 'career'],
+    tags: ['career'],
     excerpt:
       'After spending time building projects with Java and Spring Boot, I decided to focus on Laravel again. Not because I lost interest in Java, but because I want to align my skills with internship opportunities in Cambodia while continuing to grow as a backend developer.',
     body: [
@@ -127,12 +127,12 @@ export const blogPosts: BlogPost[] = [
       },
       {
         type: 'heading',
-        content: 'Polling via MD5 instead of webhooks',
+        content: 'Polling via MD5',
       },
       {
         type: 'paragraph',
         content:
-          'Rather than exposing a public webhook endpoint, the frontend polls our Laravel verification endpoint every few seconds while the QR modal is open. On each poll, the backend checks local state first—returning early if the order is already marked paid or cancelled—before querying Bakong’s check_transaction_by_md5 endpoint with a strict 5-second timeout.',
+          'The frontend polls our Laravel verification endpoint every few seconds while the QR modal is open. On each poll, the backend checks local state first—returning early if the order is already marked paid or cancelled—before querying Bakong’s check_transaction_by_md5 endpoint with a strict 5-second timeout.',
       },
       {
         type: 'code',

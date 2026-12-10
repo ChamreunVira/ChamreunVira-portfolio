@@ -5,7 +5,7 @@ import { motion, useInView } from 'framer-motion';
 
 type Direction = 'up' | 'down' | 'left' | 'right' | 'none';
 
-interface ScrollRevealProps {
+interface MotionProps {
   children: ReactNode;
   className?: string;
   /** Which direction the element slides in from. Default: 'up' */
@@ -22,11 +22,16 @@ interface ScrollRevealProps {
 
 function getInitial(from: Direction, distance: number) {
   switch (from) {
-    case 'up':    return { opacity: 0, y: distance };
-    case 'down':  return { opacity: 0, y: -distance };
-    case 'left':  return { opacity: 0, x: -distance };
-    case 'right': return { opacity: 0, x: distance };
-    case 'none':  return { opacity: 0 };
+    case 'up':
+      return { opacity: 0, y: distance };
+    case 'down':
+      return { opacity: 0, y: -distance };
+    case 'left':
+      return { opacity: 0, x: -distance };
+    case 'right':
+      return { opacity: 0, x: distance };
+    case 'none':
+      return { opacity: 0 };
   }
 }
 
@@ -43,7 +48,7 @@ function getAnimate(from: Direction) {
   }
 }
 
-export function ScrollReveal({
+export function Motion({
   children,
   className,
   from = 'up',
@@ -51,7 +56,7 @@ export function ScrollReveal({
   threshold = 0.15,
   once = true,
   distance = 32,
-}: ScrollRevealProps) {
+}: MotionProps) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: threshold, once });
 
@@ -73,7 +78,7 @@ export function ScrollReveal({
 }
 
 /** Stagger children on scroll — wrap a list and each child gets a cascade delay */
-interface StaggerRevealProps {
+interface StaggerMotionProps {
   children: ReactNode;
   className?: string;
   staggerDelay?: number; // seconds between each child
@@ -99,13 +104,13 @@ const itemVariants = {
   },
 };
 
-export function StaggerReveal({
+export function StaggerMotion({
   children,
   className,
   staggerDelay = 0.08,
   threshold = 0.1,
   once = true,
-}: StaggerRevealProps) {
+}: StaggerMotionProps) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: threshold, once });
 

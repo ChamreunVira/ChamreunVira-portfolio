@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type ComponentType, type FormEvent, type S
 import { ArrowUpRight, Check, Copy, Loader2, Send } from 'lucide-react';
 import { Annotation } from '@/components/ui/Annotation';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { ScrollReveal, StaggerReveal, StaggerItem } from '@/components/ui/ScrollReveal';
+import { Motion, StaggerMotion, StaggerItem } from '@/components/ui/Motion';
 import { Tape } from '@/components/ui/Tape';
 import { cn } from '@/lib/cn';
 import { EmailIcon } from '../icons/EmailIcon';
@@ -125,12 +125,12 @@ export function ContactSection() {
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="page-container py-24">
-      <ScrollReveal>
+      <Motion>
         <SectionHeading id="contact-title" title="Say hi" note={`// ${profile.location} · UTC+7`} />
-      </ScrollReveal>
+      </Motion>
 
       <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
-        <StaggerReveal className="grid gap-4 sm:grid-cols-2" staggerDelay={0.08}>
+        <StaggerMotion className="grid gap-4 sm:grid-cols-2" staggerDelay={0.08}>
           {contactChannels.map((channel) => {
             const Icon = channel.icon;
             const isCopied = copiedId === channel.id;
@@ -174,9 +174,9 @@ export function ContactSection() {
               </StaggerItem>
             );
           })}
-        </StaggerReveal>
+        </StaggerMotion>
 
-        <ScrollReveal from="right" delay={0.15}>
+        <Motion from="right" delay={0.15}>
           <aside aria-label="Quick Telegram postcard" className="relative shadow bg-card p-6 pt-8 lg:rotate-1">
             <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-2" />
 
@@ -302,7 +302,7 @@ export function ContactSection() {
               </div>
             </form>
           </aside>
-        </ScrollReveal>
+        </Motion>
       </div>
     </section>
   );

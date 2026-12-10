@@ -7,6 +7,7 @@ export const profile = {
   telegramHandle: 'ChamreunVira',
   email: 'virachamreun@gmail.com',
   githubUrl: 'https://github.com/ChamreunVira',
+  linkedInUrl: 'https://www.linkedin.com/in/chamreun-vira-110a40414/',
   githubHandle: 'ChamreunVira',
   intro: 'I turn coffee, curiosity, and questionable ideas into things that actually work.',
   photo: {

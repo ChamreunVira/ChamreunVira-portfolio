@@ -18,7 +18,7 @@ export function Hero() {
         <h1 id="hero-title" className="font-hand text-hand-hero text-ink">
           {profile.name}
         </h1>
-        <p className="mt-4 font-mono text-mono-tag text-ink-soft">{profile.role}</p>
+        <p className="mt-4 font-mono text-base text-ink-soft">{profile.role}</p>
         <p className="mt-6 max-w-136 font-sans text-body text-ink-soft">
           {profile.intro} Based in {profile.location} 📍
         </p>
@@ -56,7 +56,7 @@ export function Hero() {
             </svg>
           </a>
           <a
-            href="https://www.linkedin.com/in/chamreun-vira-110a40414/"
+            href={profile.linkedInUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
@@ -109,19 +109,6 @@ export function Hero() {
           <figcaption className="mt-3 font-hand text-hand-note text-pen">{profile.photo.caption}</figcaption>
         </figure>
       </div>
-
-      {/* <aside aria-label="What is on my desk" className="relative mt-4 rotate-1 border border-ink bg-card p-6 pt-8 shadow-crisp md:mt-0">
-        <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-2" />
-        <p className="mb-4 font-hand text-hand-note text-pen">on my desk right now</p>
-        <dl className="space-y-3">
-          {profile.desk.map((item) => (
-            <div key={item.label}>
-              <dt className="font-mono text-mono-tag text-ink-soft">{item.label}</dt>
-              <dd className="font-sans text-body-sm text-ink">{item.value}</dd>
-            </div>  
-          ))}
-        </dl>
-      </aside> */}
     </section>
   );
 }

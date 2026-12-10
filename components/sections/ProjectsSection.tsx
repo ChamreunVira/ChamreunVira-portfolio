@@ -4,7 +4,7 @@ import { useMemo, useRef, useState } from 'react';
 import { Check, ChevronDown, LayoutGrid } from 'lucide-react';
 import { ProjectCard } from '@/components/sections/ProjectCard';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { ScrollReveal, StaggerReveal, StaggerItem } from '@/components/ui/ScrollReveal';
+import { Motion, StaggerMotion, StaggerItem } from '@/components/ui/Motion';
 import { useDismissible } from '@/hooks/useDismissible';
 import { projectFilters, projects } from '@/data/projectData';
 import { cn } from '@/lib/cn';
@@ -55,12 +55,12 @@ export function ProjectsSection() {
 
   return (
     <section id="projects" aria-labelledby="projects-title" className="page-container py-24">
-      <ScrollReveal>
+      <Motion>
         <SectionHeading id="projects-title" title="Projects" note="// stuff i actually built" />
-      </ScrollReveal>
+      </Motion>
 
       {/* Filter Dropdown */}
-      <ScrollReveal delay={0.1} className="relative z-20">
+      <Motion delay={0.1} className="relative z-20">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-dashed border-ink/20 pb-4">
           <div ref={dropdownRef} className="relative">
             <button
@@ -78,7 +78,10 @@ export function ProjectsSection() {
                 <span>{activeFilter.label}</span>
               </span>
               <ChevronDown
-                className={cn('h-4 w-4 shrink-0 text-ink-soft transition-transform duration-200', isOpen && 'rotate-180')}
+                className={cn(
+                  'h-4 w-4 shrink-0 text-ink-soft transition-transform duration-200',
+                  isOpen && 'rotate-180',
+                )}
                 aria-hidden="true"
               />
             </button>
@@ -117,9 +120,9 @@ export function ProjectsSection() {
 
           <span className="font-hand text-hand-note text-red-500/90 -rotate-1">// Let's see my work ✦</span>
         </div>
-      </ScrollReveal>
+      </Motion>
 
-      <StaggerReveal
+      <StaggerMotion
         key={activeFilterId}
         className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-8"
         staggerDelay={0.07}
@@ -129,7 +132,7 @@ export function ProjectsSection() {
             <ProjectCard project={project} />
           </StaggerItem>
         ))}
-      </StaggerReveal>
+      </StaggerMotion>
     </section>
   );
 }

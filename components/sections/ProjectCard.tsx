@@ -72,7 +72,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
                   <img
                     src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
                     alt=""
-                    className="h-4 w-4 dark:bg-white dark:rounded-full object-contain"
+                    className="h-5 w-5 dark:bg-white dark:rounded-full object-contain"
                   />
                 </a>
               )}
@@ -86,7 +86,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
                     aria-label={`${project.title} live site`}
                     className="text-ink-soft transition-transform hover:scale-110 hover:text-ink"
                   >
-                    <Globe size={16} />
+                    <Globe size={20} />
                   </a>
                 </div>
               )}

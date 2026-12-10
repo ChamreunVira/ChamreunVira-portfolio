@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/cn';
-import { ScrollReveal, StaggerReveal, StaggerItem } from '@/components/ui/ScrollReveal';
+import { Motion, StaggerMotion, StaggerItem } from '@/components/ui/Motion';
 import { experienceItems } from '@/data/experienceData';
 import { a } from 'framer-motion/client';
 
@@ -18,15 +18,15 @@ export function JourneySection() {
 
   return (
     <section id="journey" aria-labelledby="journey-title" className="page-container py-24">
-      <ScrollReveal>
+      <Motion>
         <div className="mb-8">
           <h2 id="journey-title" className="font-hand text-4xl font-bold leading-none text-ink sm:text-5xl">
             My journey
           </h2>
         </div>
-      </ScrollReveal>
+      </Motion>
 
-      <StaggerReveal
+      <StaggerMotion
         className="relative ml-2 space-y-8 border-l-2 border-dashed border-ink pl-7 sm:ml-3 sm:pl-8"
         staggerDelay={0.12}
         threshold={0.05}
@@ -97,7 +97,7 @@ export function JourneySection() {
             </StaggerItem>
           );
         })}
-      </StaggerReveal>
+      </StaggerMotion>
     </section>
   );
 }
