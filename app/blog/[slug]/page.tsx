@@ -145,7 +145,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
               <CalendarDays size={13} />
               {formatBlogDate(post.date)}
             </span>
-            <span className="inline-flex items-center gap-1.5">
+            <span className="ml-2 inline-flex items-center gap-1.5">
               <Clock size={13} />
               {post.readingTime} min read
             </span>

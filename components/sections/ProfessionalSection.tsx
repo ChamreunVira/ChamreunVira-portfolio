@@ -12,7 +12,7 @@ export function ProfessionalSection() {
         <SectionHeading id="professional-title" title="Professional" note="// what i do" />
       </Motion>
 
-      <div className="grid gap-10 md:grid-cols-[1.2fr_0.8fr] md:items-center md:gap-12">
+      <div className="grid gap-6 md:grid-cols-[1.2fr_0.8fr] md:items-center md:gap-8">
         <div>
           <Motion delay={0.1}>
             <p className="max-w-140 font-sans text-body text-ink-soft">
@@ -52,7 +52,7 @@ export function ProfessionalSection() {
         </div>
 
         <Motion delay={0.2}>
-          <figure className="relative bg-paper p-4 shadow-[6px_6px_0_0] shadow-ink/15 sm:p-6">
+          <figure className="relative bg-paper p-2 shadow-[6px_6px_0_0] shadow-ink/15 sm:p-4">
             <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-1" />
             <Image src={illustration} alt="vira write prompt illustration svg" />
             {/* <DeveloperIllustration /> */}
