@@ -20,14 +20,14 @@ export const qrkitKhqrComponent: PortfolioComponentItem = {
   version: '0.1.0',
   highlights: [
     'Preserves the official 20:29 KHQR card proportions, red corner fold, and vector logo.',
-    'Shared @qrkit/core handles SVG/Canvas QR generation, Intl.NumberFormat (USD/KHR), and expiration math.',
+    'Shared @chamreun_vira/core handles SVG/Canvas QR generation, Intl.NumberFormat (USD/KHR), and expiration math.',
     'Supports both a ready-made <QRPaymentCheckout /> modal and composable <QRPayment.* /> primitives.',
     'Countdown stays decoupled from payment status so the backend remains authoritative.',
   ],
   installCommands: {
-    pnpm: 'pnpm add @qrkit/react @qrkit/styles',
-    npm: 'npm install @qrkit/react @qrkit/styles',
-    bun: 'bun add @qrkit/react @qrkit/styles',
+    pnpm: 'pnpm add @chamreun_vira/react @chamreun_vira/styles',
+    npm: 'npm install @chamreun_vira/react @chamreun_vira/styles',
+    bun: 'bun add @chamreun_vira/react @chamreun_vira/styles',
   },
   snippets: [
     {
