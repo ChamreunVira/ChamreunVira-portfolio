@@ -3,7 +3,6 @@ import Image from 'next/image';
 
 import { Motion } from '@/components/ui/Motion';
 import { Section } from '@/components/ui/Section';
-import illustration from '@/public/images/ViraPromptIllustration.svg';
 import { RESUME_URL } from '@/lib/site';
 import { Tape } from '../ui/Tape';
 
@@ -70,7 +69,7 @@ export function ProfessionalSection() {
         <Motion delay={0.2}>
           <figure className="relative bg-paper p-2 shadow-[6px_6px_0_0] shadow-ink/15 sm:p-4">
             <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-1" />
-            <Image src={illustration} alt="Illustration of Vira typing a prompt at his desk" />
+            <Image src="/images/ViraPromptIllustration.svg" alt="Illustration of Vira typing a prompt at his desk" />
             <figcaption className="mt-3 border-t border-dashed border-ink/25 pt-3 font-mono text-mono-tag text-ink-soft">
               typing <span className="text-pen">ideas</span> into reality
             </figcaption>

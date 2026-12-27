@@ -12,8 +12,6 @@ import { useActiveSection } from '@/hooks/useActiveSection';
 import { useScrollProgress } from '@/hooks/useScrollProgress';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
 
-import HEADER_LOGO_LIGHT from '@/public/images/header_logo.svg';
-import HEADER_LOGO_DARK from '@/public/images/header_logo_dark.svg';
 import { CommandPalette } from './CommandPalette';
 
 interface NavLinkProps {
@@ -94,7 +92,7 @@ export function SiteHeader() {
         {/* Brand */}
         <Link href="/" className="group flex items-center gap-3" aria-label={`${profile.name} – home`}>
           <Image
-            src={HEADER_LOGO_LIGHT}
+            src="/images/header_logo.svg"
             alt=""
             width={52}
             height={34}
@@ -103,7 +101,7 @@ export function SiteHeader() {
             className={`${LOGO_CLASS_NAME} dark:hidden`}
           />
           <Image
-            src={HEADER_LOGO_DARK}
+            src="/images/header_logo_dark.svg"
             alt=""
             width={52}
             height={34}
