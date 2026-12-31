@@ -150,8 +150,8 @@ export const projects: Project[] = [
     heroVariant: 'feed',
     gallery: [
       { src: '/projects/social-post-feed.jpg', caption: 'Posts feed' },
-      { src: '/projects/social-friend-requests.jpg', caption: 'Friend requests' },
-      { src: '/projects/social-profile.jpg', caption: 'Profile' },
+      { src: '/projects/social-job.jpg', caption: 'Job' },
+      { src: '/projects/socail-marketplace.jpg', caption: 'Marketplace' },
     ],
   },
 
